@@ -57,6 +57,16 @@ function createAmapBasemap(leafletMap, element, config, onState) {
   let sequence = 0;
   let requested = false;
   let timer = 0;
+  let theme = 'day';
+
+  function amapStyle() {
+    return theme === 'night' ? 'amap://styles/darkblue' : 'amap://styles/fresh';
+  }
+
+  function setTheme(next) {
+    theme = next === 'night' ? 'night' : 'day';
+    sdkMap?.setMapStyle?.(amapStyle());
+  }
 
   function loadSDK() {
     if (sdkPromise) return sdkPromise;
@@ -119,7 +129,7 @@ function createAmapBasemap(leafletMap, element, config, onState) {
       element.hidden = false;
       const {lat, lng} = leafletMap.getCenter();
       sdkMap = new AMap.Map(element, {
-        viewMode:'2D', mapStyle:'amap://styles/fresh', animateEnable:false,
+        viewMode:'2D', mapStyle:amapStyle(), animateEnable:false,
         zoom:leafletMap.getZoom(), center:[lng, lat], zooms:[3, 18],
         scrollWheel:false, keyboardEnable:false,
       });
@@ -135,5 +145,5 @@ function createAmapBasemap(leafletMap, element, config, onState) {
     }
   }
 
-  return {show, hide, projectPoint, projectPath};
+  return {show, hide, setTheme, projectPoint, projectPath};
 }

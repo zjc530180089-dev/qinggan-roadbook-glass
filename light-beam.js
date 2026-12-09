@@ -24,9 +24,11 @@ function createLightBeamOverlay(map, container) {
   const pool = layer('light-beam-canvas', 406);
   const shaft = layer('light-shaft-canvas', 432);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const tones = {out:'250,195,125', loop:'165,221,242', back:'211,190,236'};
+  const dayTones = {out:'250,195,125', loop:'165,221,242', back:'211,190,236'};
+  const nightTones = {out:'255,180,96', loop:'112,216,255', back:'206,168,255'};
   let target = {coordsList:[], phase:'out', mode:'ambient'};
-  let strength = 'soft';
+  let level = 65;
+  let theme = 'day';
   let frame = 0, from, shown, targetAt = 0, geometry;
   const lerp = (a,b,t) => a+(b-a)*t;
 
@@ -71,7 +73,7 @@ function createLightBeamOverlay(map, container) {
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
       return ctx;
     });
-    if (!w || !h || strength==='off') return;
+    if (!w || !h || level<=0) return;
     geometry ||= project();
     const dest=geometry;
     const t=!from||reduced.matches?1:Math.min(1,Math.max(0,(now-targetAt)/450));
@@ -79,26 +81,32 @@ function createLightBeamOverlay(map, container) {
     shown={...dest};
     if (from) for(const k of ['x','y','left','right','angle','focus']) shown[k]=lerp(from[k],dest[k],ease);
     const {x,y,left,right,angle,focus}=shown;
-    const intensity=strength==='vivid'?1.55:1;
+    const norm=Math.max(0,Math.min(1,level/100));
+    const intensity=norm*1.65;
+    const isNight=theme==='night';
+    const tones=isNight?nightTones:dayTones;
     const tone=tones[target.phase]||tones.out;
     if (focus>.001) {
       const radius=Math.max(65,Math.min(w*1.15,(right-left)*.66+70));
       ground.save();ground.translate(x,y);ground.rotate(angle);ground.scale(radius,Math.max(42,radius*.34));
       const shade=ground.createRadialGradient(0,0,.13,0,0,1.8);
-      shade.addColorStop(0,'transparent');shade.addColorStop(1,`rgba(34,43,45,${focus*(strength==='vivid'?.24:.14)})`);
+      const shadeColor=isNight?'4,10,18':'34,43,45';
+      const shadeAlpha=focus*(isNight?(.12+.24*norm):(.05+.19*norm));
+      shade.addColorStop(0,'transparent');shade.addColorStop(1,`rgba(${shadeColor},${shadeAlpha})`);
       ground.fillStyle=shade;
       const extent=(Math.hypot(w,h)+Math.abs(x)+Math.abs(y))*2;
       ground.fillRect(-extent/Math.min(radius,42),-extent/Math.min(radius,42),2*extent/Math.min(radius,42),2*extent/Math.min(radius,42));ground.restore();
       ground.save();ground.lineCap='round';ground.lineJoin='round';
+      const poolBoost=isNight?1.35:1;
       for(const [width,alpha] of [[44,.07],[24,.12],[13,.19]]){
-        ground.strokeStyle=`rgba(${tone},${alpha*intensity*focus*ease})`;ground.lineWidth=width;ground.filter='blur(6px)';
+        ground.strokeStyle=`rgba(${tone},${Math.min(.65,alpha*intensity*poolBoost*focus*ease)})`;ground.lineWidth=width;ground.filter='blur(6px)';
         ground.beginPath();
         for(const path of dest.spine) path.forEach((p,i)=>i?ground.lineTo(p.x,p.y):ground.moveTo(p.x,p.y));
         ground.stroke();
       }
       ground.filter='none';
       const halo=ground.createRadialGradient(0,0,0,0,0,1);
-      halo.addColorStop(0,`rgba(${tone},${.28*focus*ease*intensity})`);halo.addColorStop(1,'transparent');
+      halo.addColorStop(0,`rgba(${tone},${Math.min(.6,.28*focus*ease*intensity*poolBoost)})`);halo.addColorStop(1,'transparent');
       for(const path of dest.spine){
         let last;
         for(const point of path){
@@ -115,13 +123,15 @@ function createLightBeamOverlay(map, container) {
     const half=Math.max(48,Math.min(w*.85,(right-left)/2+45));
     const originX=x-half*.30, endY=Math.max(30,y+Math.min(150,h*.2));
     sky.save();sky.globalCompositeOperation='screen';
+    const rayEdge=isNight?'158,205,255':'255,243,209';
+    const rayCore=isNight?'226,242,255':'255,249,227';
     function ribbon(offset,spread,alpha) {
       const tip=originX+offset*half, base=x+offset*half*1.25;
       const depth=endY+20;
       const across=sky.createLinearGradient(-1,0,1,0);
-      across.addColorStop(0,'transparent');across.addColorStop(.24,`rgba(255,243,209,${alpha*.40})`);
-      across.addColorStop(.47,`rgba(255,249,227,${alpha})`);
-      across.addColorStop(.74,`rgba(255,249,227,${alpha*.55})`);across.addColorStop(1,'transparent');
+      across.addColorStop(0,'transparent');across.addColorStop(.24,`rgba(${rayEdge},${alpha*.42})`);
+      across.addColorStop(.47,`rgba(${rayCore},${alpha})`);
+      across.addColorStop(.74,`rgba(${rayCore},${alpha*.56})`);across.addColorStop(1,'transparent');
       // A widening cross-section gives the air a feathered edge all the way
       // from its source to the pool, including at shallow incidence angles.
       for(let row=0;row<Math.min(h,endY);row+=4){
@@ -133,12 +143,13 @@ function createLightBeamOverlay(map, container) {
     if(focus<1){
       sky.save();sky.translate(w*.54,-h*.05);sky.scale(w*.62,h*.70);
       const air=sky.createRadialGradient(0,0,0,0,0,1);
-      air.addColorStop(0,`rgba(255,249,225,${.19*(1-focus)})`);air.addColorStop(1,'transparent');
+      air.addColorStop(0,`rgba(${rayCore},${(isNight?.18:.20)*norm*(1-focus)})`);air.addColorStop(1,'transparent');
       sky.fillStyle=air;sky.fillRect(-1,-1,2,2);sky.restore();
     }
     if(focus>.001){
-      ribbon(0,half,.37*intensity*focus);
-      for(const offset of [-.48,-.18,.44]) ribbon(offset,half*.16,.19*intensity*focus);
+      const skyBoost=isNight?1.12:1;
+      ribbon(0,half,.37*intensity*skyBoost*focus);
+      for(const offset of [-.48,-.18,.44]) ribbon(offset,half*.16,.19*intensity*skyBoost*focus);
     }
     sky.globalCompositeOperation='destination-in';
     const fade=sky.createLinearGradient(0,0,0,endY);fade.addColorStop(0,'white');fade.addColorStop(.64,'#ffffffd9');fade.addColorStop(1,'transparent');
@@ -153,7 +164,9 @@ function createLightBeamOverlay(map, container) {
   request();
   return {
     setTarget(next){target=next;geometry=null;from=shown;targetAt=performance.now();request();},
-    setMode(mode){strength=mode;request();},
+    setLevel(next){level=Math.max(0,Math.min(100,Number(next)||0));request();},
+    setMode(mode){level=mode==='off'?0:mode==='vivid'?100:65;request();},
+    setTheme(next){theme=next==='night'?'night':'day';request();},
     destroy(){observer.disconnect();map.off('move zoom zoomend resize',track);reduced.removeEventListener('change',track);cancelAnimationFrame(frame);container.append(sheen);sheenPane.remove();pool.parentElement.remove();shaft.parentElement.remove();}
   };
 }

@@ -59,3 +59,11 @@ body:has(.travel-ledger[open]){overflow:hidden}
  .ledger-body{padding:12px 14px max(16px,env(safe-area-inset-bottom))}.ledger-form summary{min-height:44px}
 }
 @media(max-width:350px){.ledger-stat-grid{grid-template-columns:1fr}}
+:root[data-theme="night"] .ledger-head{background:linear-gradient(125deg,rgba(36,72,64,.42),rgba(18,32,42,.42))}
+:root[data-theme="night"] .ledger-tabs{background:rgba(22,38,48,.58);box-shadow:inset 0 0 0 1px rgba(190,226,250,.18)}
+:root[data-theme="night"] .ledger-totals div{background:linear-gradient(135deg,rgba(40,86,74,.48),rgba(20,38,48,.54))}
+:root[data-theme="night"] .ledger-field input,:root[data-theme="night"] .ledger-field select,:root[data-theme="night"] .ledger-form details{background:rgba(12,22,30,.86);border-color:rgba(176,214,228,.24);color:#eef4f1}
+:root[data-theme="night"] .ledger-form{border-color:rgba(176,214,228,.22)}
+:root[data-theme="night"] .ledger-message{background:rgba(42,92,78,.36);border-left-color:#6bd1ab}
+:root[data-theme="night"] .ledger-message[data-error=true]{background:rgba(116,52,38,.45);border-color:#eb8d65;color:#ffd5be}
+:root[data-theme="night"] .stat-bar{background:rgba(107,209,171,.58)}

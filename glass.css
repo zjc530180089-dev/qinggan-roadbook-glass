@@ -135,11 +135,18 @@ a{color:var(--green);text-underline-offset:3px}
  border:0;background:transparent;border-radius:18px;padding:0 11px;
  transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s,box-shadow .22s
 }
-.map-top button{display:inline-grid;place-items:center;line-height:1}
-.scope-control,.map-top select{
+.map-top button{display:inline-grid;place-items:center;line-height:1;white-space:nowrap}
+.scope-control,.map-top select,.beam-control{
  background-color:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -1px 2px #5068641c
 }
 .scope-control{display:flex;border-radius:20px}
+.beam-control{display:inline-flex;align-items:center;gap:6px;height:var(--control-height);padding:0 10px;border-radius:18px;font-size:12px;font-weight:650;color:#204d3e;white-space:nowrap;--beam-fill:#de934a;--beam-track:rgba(32,77,62,.16)}
+.beam-control input[type=range]{-webkit-appearance:none;appearance:none;width:68px;height:6px;margin:0;border-radius:99px;background:linear-gradient(90deg,var(--beam-fill) var(--beam-pct,65%),var(--beam-track) var(--beam-pct,65%));cursor:pointer}
+.beam-control input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#eef4f0);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(18,32,28,.28),inset 0 1px 1px #fff;transition:transform .16s ease}
+.beam-control input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.beam-control input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#ffffff;border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(18,32,28,.28)}
+.beam-value{font-size:11px;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right;opacity:.88}
+#theme-toggle{display:inline-flex;align-items:center;gap:4px}
 .map-top select{
  appearance:none;-webkit-appearance:none;display:inline-block;
  line-height:var(--control-height);padding:0 26px 0 12px;max-width:116px;
@@ -202,8 +209,12 @@ body:has(dialog[open]){overflow:hidden}
  .content{min-height:60svh}.day-title{font-size:22px}.leg-detail,.route-note,.overview-note p,.night-summary,.notes li,.service-panel,.evening-note{font-size:13px}
  .map-pane{grid-area:map;position:relative;inset:auto;min-width:0}.map-stage{height:clamp(300px,40svh,400px);overflow:hidden}.map-expanded .map-stage{height:clamp(340px,70svh,700px)}
  .map-pane:not(.map-expanded) #map,.map-pane:not(.map-expanded) #map .leaflet-marker-icon{touch-action:pan-y}.map-pane:not(.map-expanded) .leaflet-control-zoom{display:none}
- .map-top{--control-height:44px;top:5px;right:5px;left:5px;padding:2px;justify-content:space-around;gap:0;max-width:430px;margin-left:auto;border-radius:18px}
- .map-top button,.map-top select{min-height:44px;font-size:11px;padding:0 5px}.map-top select{min-width:0;max-width:96px;padding:0 20px 0 8px;background-position:right 6px center}
+ .map-top{--control-height:38px;top:5px;right:5px;left:5px;padding:4px 5px;flex-wrap:wrap;justify-content:space-between;row-gap:4px;column-gap:2px;max-width:440px;margin-left:auto;border-radius:20px}
+ .map-top button,.map-top select{min-height:38px;height:38px;font-size:11px;padding:0 7px}.map-top select{min-width:0;max-width:94px;line-height:38px;padding:0 20px 0 8px;background-position:right 6px center}
+ .beam-control{flex:1 0 100%;height:34px;padding:0 10px;border-radius:14px;gap:8px}
+ .beam-control input[type=range]{flex:1;width:auto;height:7px}
+ .beam-control input[type=range]::-webkit-slider-thumb{width:20px;height:20px}
+ .beam-control input[type=range]::-moz-range-thumb{width:20px;height:20px}
  .map-tools{display:flex;justify-content:space-between;position:absolute;z-index:800;bottom:17px;left:8px;right:8px;pointer-events:none}
  .map-tools button{pointer-events:auto;min-height:44px;padding:0 11px;font-size:12px;border-radius:22px;font-weight:650;color:#214838}
  .map-legend{left:8px;right:auto;bottom:65px;gap:2px;padding:8px 12px;z-index:900}.map-legend:not(.is-visible){display:none}
@@ -229,4 +240,96 @@ body:has(dialog[open]){overflow:hidden}
  #mobile-attribution{position:absolute;bottom:48px;right:0;left:0;max-height:165px;overflow:auto;background:#fffdf6f5;border:var(--rim);border-radius:18px;box-shadow:var(--shadow);padding:6px 10px}
  #mobile-attribution .leaflet-control-attribution{float:none;max-width:none;background:transparent;line-height:1.5;font-size:12px;text-align:left;margin:0}
  #mobile-attribution a{display:inline-flex;align-items:center;min-height:44px}
+}
+/* 暮光夜航模式 (Twilight Night-Drive Liquid Glass) */
+:root[data-theme="night"]{
+ color-scheme:dark;
+ --ink:#eef4f1;--ink-soft:#bfd0ca;--muted:#889e98;--green:#6bd1ab;--out:#f2985e;--loop:#69bdf0;--back:#b79ae8;--stay:#b99ee8;--skip:#95a4a0;
+ --paper:#0b1419;--sage:rgba(62,130,106,.28);--line:rgba(182,216,226,.14);
+ --glass:linear-gradient(155deg,rgba(25,43,54,.58),rgba(11,20,27,.36) 46%,rgba(19,35,46,.48));
+ --lens:blur(11px) saturate(195%) contrast(1.06) brightness(1.05);
+ --card:rgba(19,33,42,.64);--reading:rgba(13,23,31,.86);
+ --rim:1px solid rgba(194,228,255,.26);
+ --light:inset 0 1.5px 1px rgba(214,238,255,.32),inset 0 -1px 1px rgba(0,0,0,.44);
+ --fresnel:inset 0 1.5px 1px rgba(220,242,255,.40),
+  inset 1.5px 0 2px rgba(176,220,255,.22),inset -1.5px -2px 3px rgba(130,176,210,.16),
+  inset 0 -4px 10px rgba(74,136,184,.22),inset 2px 0 1px rgba(138,214,255,.22),
+  inset -2px 0 1px rgba(255,204,142,.20);
+ --shadow:0 18px 46px rgba(0,0,0,.48),0 4px 14px rgba(0,0,0,.32);
+ --active:linear-gradient(155deg,#3d9174,#235d4b);
+}
+:root[data-theme="night"] :is(.liquid-surface,.scene-dialog,.travel-ledger,.map-status,.leaflet-control-zoom)::before{
+ background:linear-gradient(180deg,rgba(206,236,255,.24),rgba(170,214,244,.06) 42%,transparent 74%) top / 100% var(--crown,16px) no-repeat,
+  linear-gradient(108deg,rgba(146,214,255,.24),transparent 18%,transparent 84%,rgba(255,204,146,.22)) top / 100% 2px no-repeat
+}
+:root[data-theme="night"] .liquid-surface::after{
+ background:radial-gradient(160px circle at var(--gx,30%) var(--gy,15%),rgba(196,232,255,.24),transparent 68%)
+}
+:root[data-theme="night"] .roadbook{
+ background:linear-gradient(150deg,rgba(16,28,36,.74),rgba(10,19,26,.60) 55%,rgba(16,30,39,.68))
+}
+:root[data-theme="night"] .map-pane,:root[data-theme="night"] #map{background:#0b161e}
+:root[data-theme="night"] .map-stage:has(#map.has-amap) #amap-basemap{filter:saturate(.94) contrast(1.04) brightness(1.04)}
+:root[data-theme="night"] .map-stage:not(:has(#map.has-amap)) .leaflet-baseTerrain-pane,
+:root[data-theme="night"] .map-stage:not(:has(#map.has-amap)) .leaflet-baseFallback-pane{
+ filter:brightness(.40) contrast(1.22) saturate(.68) sepia(.26) hue-rotate(176deg)
+}
+:root[data-theme="night"] body[data-basemap="roads"] .leaflet-tile-pane{
+ filter:invert(.92) hue-rotate(188deg) brightness(.84) contrast(1.06) saturate(.74)
+}
+:root[data-theme="night"] body[data-basemap="satellite"] .leaflet-tile-pane{
+ filter:brightness(.74) contrast(1.08)
+}
+:root[data-theme="night"] .map-glass-sheen{
+ background:linear-gradient(139deg,rgba(170,214,255,.10),transparent 46%)
+}
+:root[data-theme="night"] .map-top button,:root[data-theme="night"] .map-top select,:root[data-theme="night"] .beam-control{
+ color:#d9f3e9
+}
+:root[data-theme="night"] .scope-control,:root[data-theme="night"] .map-top select,:root[data-theme="night"] .beam-control{
+ background-color:rgba(14,26,34,.36);box-shadow:inset 0 0 0 1px rgba(190,224,250,.22),inset 0 -1px 2px rgba(0,0,0,.35)
+}
+:root[data-theme="night"] .beam-control{--beam-fill:#79cbf4;--beam-track:rgba(182,216,238,.22)}
+:root[data-theme="night"] .map-top select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23c4e6da' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+:root[data-theme="night"] .map-top select option{background:#122029;color:#eef4f1}
+:root[data-theme="night"] .map-status{color:#e6d8bd}
+:root[data-theme="night"] .overview-list button:hover,:root[data-theme="night"] .leg-button:hover,:root[data-theme="night"] .leg-button[aria-pressed=true]{background:rgba(52,114,94,.28)}
+:root[data-theme="night"] .night-badge{background:rgba(130,152,158,.24);color:#c2d4ce}
+:root[data-theme="night"] .night-badge.expected,:root[data-theme="night"] .night-badge.likely{background:rgba(214,118,64,.26);color:#f9c49e}
+:root[data-theme="night"] .evening-note{background:linear-gradient(110deg,rgba(82,53,38,.58),rgba(34,44,76,.62));color:#e6d7cb}
+:root[data-theme="night"] .leg-scene>span,:root[data-theme="night"] .scene-links a,:root[data-theme="night"] .ticket-price{background:rgba(62,132,108,.28);color:#8be4c2}
+:root[data-theme="night"] .fuel-chart{background:rgba(20,38,44,.68)}
+:root[data-theme="night"] .fuel-labels em{background:rgba(58,132,106,.34);color:#8be4c2}
+:root[data-theme="night"] .service-panel ol{border-left-color:rgba(107,209,171,.36)}
+:root[data-theme="night"] .service-panel li.current{border-color:#6bd1ab;background:rgba(40,94,78,.42)}
+:root[data-theme="night"] .stop-metrics span{background:rgba(164,198,208,.15);color:#d0dfd9}
+:root[data-theme="night"] .reserve-track{background:rgba(164,198,208,.18)}
+:root[data-theme="night"] .stay{background:rgba(44,34,64,.62)}
+:root[data-theme="night"] .leaflet-tooltip.poi-label,:root[data-theme="night"] .leaflet-popup-content-wrapper{color:#e7f1ed;background:rgba(16,28,36,.86)}
+:root[data-theme="night"] .leaflet-popup-tip{background:rgba(16,28,36,.86)}
+:root[data-theme="night"] .road-label{color:#d8ebe4}
+:root[data-theme="night"] .road-label[aria-pressed=true]{background:linear-gradient(150deg,rgba(230,152,72,.82),rgba(176,102,44,.78));color:#fff7ea}
+:root[data-theme="night"] .sunset-badge{color:#fbd2a3}
+:root[data-theme="night"] .map-caption{color:#d4e7e0;text-shadow:0 2px 10px rgba(0,0,0,.72)}
+:root[data-theme="night"] .terrain-label{color:#a8bfb9;text-shadow:0 1px 6px rgba(0,0,0,.72)}
+:root[data-theme="night"] .terrain-label.water{color:#86c6dc}
+:root[data-theme="night"] .leaflet-control-scale-line{background:rgba(14,26,34,.72);border-color:rgba(170,206,220,.45);color:#cfe1dc}
+:root[data-theme="night"] .leaflet-container .leaflet-control-attribution{background:rgba(12,22,30,.72);color:#9eb3ad}
+:root[data-theme="night"] .leaflet-control-attribution a{color:#7cd8b6}
+:root[data-theme="night"] .scene-close{background:rgba(20,34,42,.74);color:#e4f2ec}
+:root[data-theme="night"] .version-entries{border-left-color:rgba(130,178,168,.35)}
+@media(hover:hover) and (pointer:fine){
+ :root[data-theme="night"] .map-top :is(button,select):hover:not([aria-pressed=true]){background-color:rgba(180,224,248,.16)}
+}
+@media(max-width:840px),(max-width:1000px) and (pointer:coarse){
+ :root[data-theme="night"]{
+  --glass:linear-gradient(155deg,rgba(22,38,48,.76),rgba(12,22,30,.64) 52%,rgba(18,34,44,.72));
+  --reading:rgba(13,23,31,.92);--card:rgba(20,34,43,.84)
+ }
+ :root[data-theme="night"] .mobile-shortcuts{background:rgba(24,42,50,.76)}
+ :root[data-theme="night"] .map-tools button{color:#d9f3e9}
+ :root[data-theme="night"] .map-credits summary{text-shadow:0 1px 4px rgba(0,0,0,.85)}
+ :root[data-theme="night"] #mobile-attribution{background:rgba(13,23,31,.94)}
 }

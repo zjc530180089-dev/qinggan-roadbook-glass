@@ -736,7 +736,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <option value="roads">道路图</option>
     <option value="satellite">卫星图</option>
    </select>
-   <button type="button" id="beam-toggle" data-mode="soft">顶光 · 柔和</button>
+   <button type="button" id="theme-toggle" data-pref="auto" title="随系统时间自动切换日间/暮光夜航（18:30–06:30），点击可手动切换">◐ 自动</button>
+   <label class="beam-control" for="beam-slider" title="拖动调节顶光强度"><span class="beam-label">顶光</span><input type="range" id="beam-slider" min="0" max="100" step="1" value="65" aria-label="顶光强度"><span class="beam-value" id="beam-value">65%</span></label>
    <div class="map-version-row"><button type="button" id="map-versions" aria-haspopup="dialog" aria-controls="version-dialog">版本日志</button></div>
   </div>
   <div class="map-legend liquid-surface" id="map-legend" aria-label="地图图例">
@@ -1301,15 +1302,65 @@ const map=L.map('map',{zoomControl:false,zoomAnimation:false,preferCanvas:false,
 L.control.zoom({position:'bottomright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map);
 initializeGlassSurfaces(mobile);
 const beam=createLightBeamOverlay(map,document.getElementById('map-stage'));
-const beamButton=document.getElementById('beam-toggle');
-const beamLabels={soft:'柔和',vivid:'鲜明',off:'关'};
-beamButton.addEventListener('click',()=>{
- const modes=Object.keys(beamLabels);
- const mode=modes[(modes.indexOf(beamButton.dataset.mode)+1)%modes.length];
- beamButton.dataset.mode=mode;
- beamButton.textContent='顶光 · '+beamLabels[mode];
- beam.setMode(mode);
+const beamSlider=document.getElementById('beam-slider');
+const beamValue=document.getElementById('beam-value');
+const beamPreference='qinggan-roadbook-beam-level';
+function applyBeamLevel(raw){
+ const level=Math.max(0,Math.min(100,Math.round(Number(raw)||0)));
+ beamSlider.value=String(level);
+ beamSlider.style.setProperty('--beam-pct',level+'%');
+ beamValue.textContent=level===0?'关':level+'%';
+ beam.setLevel(level);
+}
+let savedBeam=65;
+try{
+ const stored=localStorage.getItem(beamPreference);
+ if(stored!==null&&!Number.isNaN(Number(stored))) savedBeam=Number(stored);
+}catch{}
+applyBeamLevel(savedBeam);
+beamSlider.addEventListener('input',()=>{
+ applyBeamLevel(beamSlider.value);
+ try{localStorage.setItem(beamPreference,beamSlider.value);}catch{}
 });
+const themeButton=document.getElementById('theme-toggle');
+const themePreference='qinggan-roadbook-theme';
+let themePref='auto';
+try{
+ const saved=localStorage.getItem(themePreference);
+ if(['auto','night','day'].includes(saved)) themePref=saved;
+}catch{}
+function systemTimeTheme(date=new Date()){
+ const minutes=date.getHours()*60+date.getMinutes();
+ return minutes>=18*60+30||minutes<6*60+30?'night':'day';
+}
+let activeTheme='day';
+function applyTheme(){
+ const resolved=themePref==='auto'?systemTimeTheme():themePref;
+ activeTheme=resolved;
+ document.documentElement.dataset.theme=resolved;
+ themeButton.dataset.pref=themePref;
+ themeButton.dataset.resolved=resolved;
+ if(themePref==='auto'){
+  themeButton.textContent=(resolved==='night'?'☾':'◐')+' 自动';
+  themeButton.title=`自动跟随系统时间（当前${resolved==='night'?'暮光夜航':'暖玉日间'}，18:30–06:30 为夜航），点击切换`;
+ }else if(themePref==='night'){
+  themeButton.textContent='☾ 夜航';
+  themeButton.title='暮光夜航模式（手动），点击切回日间';
+ }else{
+  themeButton.textContent='☀ 日间';
+  themeButton.title='暖玉日间模式（手动），点击恢复随系统时间自动切换';
+ }
+ beam.setTheme(resolved);
+ amapBasemap?.setTheme?.(resolved);
+}
+themeButton.addEventListener('click',()=>{
+ const order=['auto','night','day'];
+ themePref=order[(order.indexOf(themePref)+1)%order.length];
+ try{localStorage.setItem(themePreference,themePref);}catch{}
+ applyTheme();
+});
+setInterval(()=>{if(themePref==='auto') applyTheme();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&themePref==='auto') applyTheme();});
 const amapBasemapConfig={"key":"019da6d31583c69cc46d822099d681b6","serviceHost":"https://qinggan-amap-proxy.zjc530180089.workers.dev/_AMapService"};
 const amapBasemap=amapBasemapConfig.key && amapBasemapConfig.serviceHost
  ? createAmapBasemap(map,document.getElementById('amap-basemap'),amapBasemapConfig,onAmapState)
@@ -1396,6 +1447,7 @@ function setBasemap(value){
  selectedTiles?.remove();
  selectedTiles=Object.hasOwn(basemapLayers,value)?basemapLayers[value]:null;
  basemapSelect.value=selectedTiles || (value==='amap' && amapBasemap)?value:'relief';
+ document.body.dataset.basemap=basemapSelect.value;
  tilesVisible=false;
  clearTimeout(tileTimeout);
  tileTimeout=0;
@@ -2113,6 +2165,7 @@ mobile.addEventListener('change',()=>{
  mapView();
 });
 syncMapGestures();
+applyTheme();
 readHash();
 let savedBasemap=amapBasemap?'amap':'relief';
 try{savedBasemap=localStorage.getItem(basemapPreference)||savedBasemap;}catch{}
