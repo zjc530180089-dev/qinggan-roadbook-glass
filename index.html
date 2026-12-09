@@ -1803,11 +1803,12 @@ function drawPin(id,major,selected){
  const first=(selected&&current?.stops[startIndex]===id)||(state.scope==='loop'&&id==='xining');
  const last=(selected&&current?.stops[endIndex]===id)||(state.scope==='loop'&&id==='danxia');
  const both=state.scope!=='day'&&id==='hangzhou';
- const mark=first&&last?'始/终':first?'始':last?'终':both?'始/终':kind==='stay'?'住':kind==='pass'?'停':label[0];
+ const roundTrip=(first&&last)||both;
+ const mark=roundTrip?'始/终':first?'始':last?'终':kind==='stay'?'住':kind==='pass'?'停':label[0];
  const color=first?'#2b6650':last?'#a64430':colors[kind]||colors[phase];
  const iconSize=first||last?29:major?25:13;
- const iconSizeX=both?34:iconSize;
- const styleClass=(first||last?' journey-endpoint':'')+(both?' journey-overview':'')+(major?'':' secondary');
+ const iconSizeX=roundTrip?36:iconSize;
+ const styleClass=(first||last?' journey-endpoint':'')+(roundTrip?' journey-overview':'')+(major?'':' secondary');
  const icon=L.divIcon({className:'',html:`<span class="map-pin${styleClass}" style="--pin:${color}">${major?escapeHTML(mark):''}</span>`,iconSize:[iconSizeX,iconSize],iconAnchor:[iconSizeX/2,iconSize/2]});
  const role=first&&last?'起终点':first?'起点':last?'终点':both?'全程起终点':'';
  const markerPosition=coord(id);
@@ -1859,9 +1860,10 @@ function paintMap(){
   day.legs.forEach((_,i)=>drawLeg(day,i,state.leg!==null&&i!==state.leg));
   const focusedLeg=mobile.matches&&state.leg!==null;
   const stops=focusedLeg?day.stops.slice(state.leg,state.leg+2):day.stops;
-  for(const id of stops) drawPin(id,true,true);
+  const drawn=new Set();
+  for(const id of stops){if(!drawn.has(id)){drawn.add(id);drawPin(id,true,true);}}
   driveInfo.stops[day.id]?.stops.forEach(drawService);
-  if(!focusedLeg) for(const id of day.optionalPins||[]) drawPin(id,true,true);
+  if(!focusedLeg) for(const id of day.optionalPins||[]){if(!drawn.has(id)){drawn.add(id);drawPin(id,true,true);}}
  }else{
   for(const overviewDay of days.filter(d=>!d.local)){
    overviewDay.legs.forEach((_,i)=>{

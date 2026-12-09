@@ -176,7 +176,7 @@ a{color:var(--green);text-underline-offset:3px}
 #immersive-pill button{padding:6px 12px;white-space:nowrap}#pill-summary{font-variant-numeric:tabular-nums}
 .terrain-label{pointer-events:none;white-space:nowrap;color:#536554;font-size:11px;letter-spacing:.17em;text-shadow:0 1px 4px white}.terrain-label span{display:inline-block;transform:translate(-50%,-50%)}.terrain-label.water{color:#3e6b7a}
 .map-pin,.service-pin{display:grid;place-items:center;width:25px;height:25px;border:2px solid #fffdf7;border-radius:50%;background:var(--pin);color:white;font-size:12px;font-weight:720;box-shadow:0 2px 5px #26392b44}
-.map-pin.secondary{width:13px;height:13px}.map-pin.journey-endpoint{width:29px;height:29px}.map-pin.journey-overview{width:34px;border-radius:12px;font-size:10px}
+.map-pin.secondary{width:13px;height:13px}.map-pin.journey-endpoint{width:29px;height:29px}.map-pin.journey-overview{width:36px;border-radius:12px;font-size:10px;white-space:nowrap}
 .service-pin{width:30px;height:26px;background:#39715a;border-radius:11px}.service-pin.refuel{background:#996638}
 .leaflet-tooltip.poi-label,.leaflet-popup-content-wrapper{background:var(--reading);border:var(--rim);box-shadow:var(--light),0 2px 7px #36453524;color:#34493e;border-radius:8px}
 .leaflet-tooltip.poi-label{font-size:11px;font-weight:640;padding:2px 5px}.poi-label::before{display:none}
