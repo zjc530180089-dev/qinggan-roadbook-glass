@@ -40,6 +40,37 @@
   }
   for (const name of categories) category.add(new Option(name, name));
 
+  function chipGroup(select) {
+    const label = select.closest('label');
+    const group = document.createElement('div');
+    group.className = 'ledger-choice';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label',label.firstChild.textContent.trim());
+    const title = document.createElement('span');
+    title.textContent = group.getAttribute('aria-label');
+    group.append(title);
+    label.hidden = true;
+    label.after(group);
+    for (const option of select.options) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = option.text;
+      chip.dataset.value = option.value;
+      chip.addEventListener('click', () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+      });
+      group.append(chip);
+    }
+    function sync() {
+      for (const chip of group.querySelectorAll('button')) chip.setAttribute('aria-pressed',String(chip.dataset.value===select.value));
+    }
+    select.addEventListener('change',sync);
+    return sync;
+  }
+  const syncCategory = chipGroup(category);
+  const syncKind = chipGroup(kind);
+
   function message(element, text, error = false) {
     element.textContent = text;
     element.hidden = !text;
@@ -85,13 +116,18 @@
   const net = items => items.reduce((sum, entry) => sum + (entry.kind === 'refund' ? -entry.cents : entry.cents), 0);
 
   function renderStats(target, sums) {
+    const maximum = Math.max(1,...sums.map(([,value])=>Math.abs(value)));
     target.replaceChildren(...sums.map(([label, cents]) => {
       const row = document.createElement('div');
       const name = document.createElement('dt');
       const value = document.createElement('dd');
       name.textContent = label;
       value.textContent = money(cents);
-      row.append(name, value);
+      const bar = document.createElement('i');
+      bar.className = 'stat-bar';
+      bar.style.width = Math.abs(cents)/maximum*100+'%';
+      bar.setAttribute('aria-hidden','true');
+      row.append(name, value, bar);
       return row;
     }));
   }
@@ -158,6 +194,8 @@
     amount.setCustomValidity('');
     note.value = entry?.note || '';
     byId('ledger-form-title').textContent = entry ? '编辑账目' : '新增记账';
+    resetDelete();
+    syncCategory(); syncKind();
     remove.hidden = !entry;
     form.hidden = false;
     form.scrollIntoView({block:'nearest'});
@@ -168,6 +206,7 @@
     revision++;
     clearReceipt();
     form.hidden = true;
+    resetDelete();
     editing = undefined;
     receiptHash = '';
   }
@@ -176,10 +215,23 @@
   remove.type = 'button';
   remove.textContent = '删除这笔';
   remove.hidden = true;
+  function resetDelete() {
+    remove.dataset.armed = 'false';
+    remove.textContent = '删除这笔';
+  }
+  remove.addEventListener('blur', resetDelete);
   remove.addEventListener('click', async () => {
-    if (!editing || !confirm('删除这笔账目？')) return;
+    if (!editing) return;
+    if (remove.dataset.armed !== 'true') {
+      remove.dataset.armed = 'true';
+      remove.textContent = '确认删除？';
+      remove.focus({preventScroll:true});
+      return;
+    }
+    const id = editing.id;
+    resetDelete();
     try {
-      await transact('readwrite', store => store.delete(editing.id));
+      await transact('readwrite', store => store.delete(id));
       closeForm();
       await refresh();
       message(messages, '已删除。');
@@ -346,7 +398,7 @@
       if (parsed.auto && !amount.value.trim()) amount.value = (parsed.auto/100).toFixed(2);
       if (!note.value.trim()) note.value = parsed.merchant.slice(0,100);
       if (permittedDates.has(parsed.date) && entryDate.value === selectedDate) entryDate.value = parsed.date;
-      if (parsed.refund) kind.value = 'refund';
+      if (parsed.refund) {kind.value = 'refund'; syncKind();}
       for (const cents of parsed.candidates) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -382,13 +434,55 @@
       return [...base,(entry.cents/100).toFixed(2),csvCell(entry.note)].join(',');
     });
     const file = new Blob(['\ufeff', [header,...rows].join('\r\n')], {type:'text/csv;charset=utf-8'});
+    download(file,'青甘环线旅行记账.csv');
+  });
+
+  function download(file, name) {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(file);
-    link.download = '青甘环线旅行记账.csv';
+    link.download = name;
     document.body.append(link);
     link.click();
     link.remove();
     setTimeout(()=>URL.revokeObjectURL(link.href), 1000);
+  }
+
+  byId('ledger-backup').addEventListener('click', async () => {
+    try {
+      const data = await transact('readonly',store=>store.getAll());
+      download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'青甘环线旅行记账.json');
+    } catch {message(messages,'备份读取失败，请重试。',true);}
+  });
+  function validEntry(e) {
+    return e && typeof e.id==='string' && e.id.trim().length>0 &&
+      Number.isSafeInteger(e.created) && e.created>=0 && permittedDates.has(e.day) &&
+      categories.includes(e.category) && ['expense','refund'].includes(e.kind) &&
+      Number.isSafeInteger(e.cents) && e.cents>0 && typeof e.note==='string' &&
+      (e.receiptHash===undefined || typeof e.receiptHash==='string' && /^[a-f0-9]{64}$/i.test(e.receiptHash));
+  }
+  const backupFile = byId('ledger-backup-file');
+  byId('ledger-import').addEventListener('click',()=>backupFile.click());
+  backupFile.addEventListener('change', async () => {
+    const file = backupFile.files[0];
+    backupFile.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data) || !data.every(validEntry)) throw new Error('格式或字段有误');
+      const ids = new Set(data.map(e=>e.id));
+      if (ids.size!==data.length) throw new Error('备份内有重复账目编号');
+      if (data.length) {
+        const db = await openDatabase();
+        await new Promise((resolve,reject)=>{
+          const tx = db.transaction('expenses','readwrite');
+          tx.oncomplete = resolve;
+          tx.onabort = ()=>reject(new Error('账目或截图编号冲突'));
+          for (const entry of data) tx.objectStore('expenses').put(entry);
+        });
+      }
+      await refresh();
+      message(messages,`已导入 ${data.length} 笔账目`);
+    } catch(error) {message(messages,'导入失败，请检查 JSON 备份。'+(error.message||''),true);}
   });
 
   byId('expense-shortcut').addEventListener('click', async () => {

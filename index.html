@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b6452'/%3E%3Cpath d='M4 24 13 8l5 9 4-6 7 13z' fill='none' stroke='%23fff9ef' stroke-width='2'/%3E%3C/svg%3E">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027 春节 · 杭州自驾青甘大环线路书</title>
@@ -666,256 +667,35 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		}
 	}
 </style>
-<style>
-:root{color-scheme:light;--ink:#1d2c29;--muted:#586761;--line:#dce1da;--paper:#fff;--sage:#ebf4ef;--cream:#fbfaf6;--green:#234f43;--out:#c75b24;--loop:#236b9f;--back:#69539a;--stay:#664798;--skip:#6e7277}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
-button,a{font:inherit;-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible,summary:focus-visible,.leaflet-marker-icon:focus-visible{outline:2px solid #90511e;outline-offset:3px}
-a{color:var(--green);text-underline-offset:3px}
-p,h1,h2,h3,dl,dd{margin:0}
-.workspace{height:100dvh;display:grid;grid-template-columns:minmax(326px,390px) minmax(0,1fr);grid-template-areas:"book map"}
-.roadbook{grid-area:book;display:flex;flex-direction:column;min-height:0;z-index:1100;background:#fff;border-right:1px solid #d2dad3;box-shadow:2px 0 9px #35463d10}
-.book-scroll{overflow-y:auto;min-height:0;scrollbar-gutter:stable}
-.book-head{padding:20px 18px 12px}
-.book-head h1{font-size:clamp(20px,1.8vw,26px);line-height:1.22;font-weight:820;letter-spacing:-.035em}
-.book-head .period{margin-top:8px;color:var(--green);font-weight:725}
-.book-head .summary{margin-top:7px;font-size:12.5px;color:var(--muted)}
-.day-nav{padding:0 18px 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:#fff;border-bottom:1px solid var(--line)}
-.day-nav button{min-width:0;background:#f8faf7;border:1px solid var(--line);border-radius:6px;padding:4px 0;font-size:12px;font-weight:725;line-height:1.3}
-.day-nav button span{display:block;font-size:9px;color:var(--muted);font-weight:670}
-.day-nav button:hover{background:#e9f0e8}
-.day-nav button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.day-nav button[aria-pressed=true] span{color:#e0ece5}
-.content{padding:14px 18px 16px}
-.overview-note{padding:8px 10px;background:var(--sage);border-radius:7px;font-size:12px;color:#31564b}
-.overview-list{padding:0;margin:11px 0 0;list-style:none}
-.overview-list li{border-bottom:1px solid var(--line)}
-.overview-list button{display:grid;grid-template-columns:53px minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;border:0;background:none;width:100%;padding:8px 2px}
-.overview-list button:hover{background:#edf4ef}
-.overview-date{color:var(--phase);font-weight:810;align-self:start;font-size:12px}
-.overview-list button strong{display:block;font-size:13px;line-height:1.33}
-.overview-list button small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
-.overview-distance{font-size:10.5px;color:var(--muted);text-align:right;white-space:nowrap}
-.overview-distance span,.day-distance span{display:block}
-.night-summary{margin:9px 0 0;color:var(--muted);font-size:12px}
-.night-badge{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;background:#f1f2ef;color:#465048;font-size:10.5px;font-weight:720;white-space:nowrap}
-.night-badge.expected{background:#fae8dd;color:#883b21}
-.night-badge.likely{background:#fff0d7;color:#704b14}
-.evening-note{margin:8px 0 10px;padding:6px 8px;border-left:2px solid #cbd2ca;background:#f5f7f4;color:#394a43;font-size:11.5px;line-height:1.5}
-.evening-note p{margin:0}
-.evening-note p+p{margin-top:4px}
-.date-line{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:6px;color:var(--muted);font-size:12px}
-.date-line strong{color:var(--phase);font-variant-numeric:tabular-nums}
-.day-distance{text-align:right;white-space:nowrap}
-.day-title{display:flex;align-items:baseline;gap:8px;font-size:19px;line-height:1.26;letter-spacing:-.025em}
-.swatch{display:inline-block;flex:0 0 22px;height:3px;border-radius:4px;background:var(--phase);transform:translateY(-.25em)}
-.day-title+ul{margin-top:11px}
-.leg-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
-.leg-card{border:1px solid var(--line);border-radius:8px;background:var(--cream)}
-.leg-button{display:grid;grid-template-columns:minmax(84px,max-content) minmax(0,1fr);align-items:start;gap:7px;width:100%;text-align:left;background:transparent;border:0;border-radius:7px 7px 0 0;padding:8px 9px}
-.leg-button:hover,.leg-button[aria-pressed=true]{background:#ecf4ee}
-.leg-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;border-top:1px solid var(--line);padding:0 6px}
-.leg-tools a{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 7px;color:var(--green);font-size:12px;font-weight:750;text-decoration:none}
-.leg-tools a:hover{text-decoration:underline}
-.route-note{margin-top:7px;color:var(--muted);font-size:11px}
-.leg-km{display:block;font-size:12px;font-weight:830;color:var(--green);line-height:1.4}
-.leg-duration{display:block;margin-top:2px;color:var(--green);font-size:11.5px;font-weight:720;line-height:1.35;white-space:nowrap}
-.road-types{display:block;color:var(--green);font-size:11.5px;font-weight:740;margin-top:4px}
-.road-label{pointer-events:auto;touch-action:manipulation;position:absolute;bottom:9px;left:0;transform:translateX(-50%);padding:3px 6px;white-space:nowrap;border:1px solid #a9b8b1;border-radius:4px;background:#fcfffaf7;box-shadow:0 1px 3px #253f3925;color:#1e493b;font-size:11px;font-weight:750;line-height:1.25}
-.road-label:hover,.road-label:focus-visible{border-color:#245340;outline:2px solid #fff;outline-offset:1px}
-.road-label[aria-pressed=true]{border-color:#ad631d;background:#ffebbd;color:#623709}
-.service-pin{display:grid;place-items:center;width:30px;height:26px;border-radius:6px;border:2px solid #fff;background:#1e7059;color:#fff;font-size:12px;font-weight:800;box-shadow:0 1px 4px #24362f55}
-.service-pin.refuel{background:#8c491d}
-.service-panel{margin-top:13px;padding:10px 10px 5px;border:1px solid var(--line);border-radius:8px;background:var(--cream);font-size:12px;color:var(--muted)}
-.service-panel h3{font-size:15px;color:var(--ink)}
-.service-panel p{margin-top:4px}
-.service-panel ol{list-style:none;margin:7px 0;padding:0}
-.service-panel li{border-top:1px solid var(--line);padding:7px 0}
-.service-panel li strong{color:var(--ink)}
-.service-panel a{display:inline-flex;align-items:center;min-height:28px;margin-right:10px}
-.leg-mode{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;line-height:1.35}
-.leg-title{display:block;font-weight:760;font-size:13.5px;line-height:1.4}
-.leg-detail{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
-.stay{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;padding:9px;border:1px solid #e1d9eb;border-radius:8px;margin-top:9px;background:#f8f5fa}
-.stay small{display:block;color:var(--stay);font-weight:790;margin-top:1px}
-.stay strong{display:block;font-size:13px}
-.stay p{color:#5d526c;font-size:12px;margin-top:2px}
-.stay.hotel-stay{display:block;padding:10px 12px}
-.stay .hotel-address{display:inline-block;max-width:100%;padding:5px 0;color:var(--green);font-size:12px;overflow-wrap:anywhere}
-.notes{margin-top:12px}
-.notes h3{font-size:13px}
-.notes ul{list-style:none;margin:1px 0 0;padding:0}
-.notes li{font-size:12px;color:var(--muted);padding:6px 0 0}
-.notes b{color:var(--ink);margin-right:5px}
-.leg-scene{display:inline-flex;align-items:center;min-height:34px;padding:0 2px;border:0;background:transparent;color:var(--green);font-size:11.5px;font-weight:740;max-width:100%}
-.leg-scene>span{display:block;border:1px solid #cedbd2;border-radius:5px;background:#edf4ee;padding:3px 7px;line-height:1.35}
-.leg-scene:hover>span{background:#dcece1}
-.scene-dialog{width:min(500px,calc(100% - 24px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--paper);box-shadow:0 18px 65px #172c2340;overflow:hidden}
-.scene-dialog[open]{display:flex;flex-direction:column}
-.scene-dialog::backdrop{background:#172c2375}
-body:has(.scene-dialog[open]){overflow:hidden}
-.scene-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 8px 17px;border-bottom:1px solid var(--line)}
-.scene-head h2{font-size:20px;line-height:1.3}
-.scene-close{flex:0 0 44px;min-height:44px;border:0;border-radius:6px;background:transparent;color:var(--green);font-size:24px;line-height:1}
-.scene-close:hover{background:var(--sage)}
-.scene-body{overflow:auto;overscroll-behavior:contain;padding:14px 17px 17px;font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
-.scene-body h3{margin:0;font-size:15px;color:var(--ink)}
-.scene-body h4{margin:0;font-size:13px;color:var(--ink)}
-.scene-body p{margin:4px 0 0}
-.scene-body figure{margin:8px 0 0}
-.scene-body img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#e6e9e4}
-.scene-body figcaption{margin-top:4px;font-size:11px}
-.scene-description{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.scene-area{display:block;font-size:12px;font-weight:650;color:var(--green);margin:4px 0}
-.ticket-entry{margin-top:9px;padding:9px 11px;border:1px solid #d9e5dd;border-radius:7px;background:#edf4ee}
-.ticket-price{color:var(--green);font-size:15px;font-weight:780}
-.scene-body .ticket-meta{font-size:11px}
-.ticket-notice{background:#f6f2e6;padding:7px 9px;border-radius:5px}
-.scene-links{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px}
-.scene-links a{display:inline-flex;align-items:center;min-height:27px}
-.map-legend div[hidden]{display:none}
-.map-legend .direction{line-height:9px;color:#365244;font-weight:800}
-.map-pin.journey-endpoint{width:29px;height:29px;font-size:13px}
-.map-pin.journey-overview{width:34px;height:26px;border-radius:9px;font-size:10px}
-.source-note{margin-top:10px;color:var(--muted);font-size:10.8px}
-.steps{margin-top:11px;display:flex;justify-content:space-between;gap:5px}
-.steps button{border:1px solid var(--line);background:white;border-radius:6px;padding:4px 8px;font-size:12px}
-.steps button:hover:enabled{background:var(--sage)}
-.steps button:disabled{opacity:.46;cursor:default}
-.book-foot{padding:0 18px 18px;color:var(--muted);font-size:11px}
-.book-foot details{border-top:1px solid var(--line);padding-top:9px;margin-bottom:7px}
-.book-foot summary{cursor:pointer;font-size:12px;font-weight:725;color:var(--ink)}
-.book-foot p{margin-top:5px}
-.map-pane{grid-area:map;min-width:0;min-height:0;position:relative;background:#dee6e4}
-#map{width:100%;height:100%;background:#d6e3e5;z-index:1}
-#amap-basemap{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none}
-#map.has-amap{background:transparent}
-#map.has-amap .leaflet-baseFallback-pane,#map.has-amap .leaflet-baseTerrain-pane{visibility:hidden}
-#map.has-amap .leaflet-control-scale{margin-bottom:24px}
-.map-top{position:absolute;z-index:800;top:10px;right:10px;max-width:calc(100% - 61px);display:flex;gap:6px;align-items:start;flex-wrap:wrap;justify-content:end}
-.map-top button,.map-top select{border:1px solid #cdd4cc;background:#fff;padding:6px 10px;border-radius:6px;color:#32473d;font:inherit;font-size:12px;font-weight:740;box-shadow:0 1px 5px #24362f16;min-height:32px}
-.map-top select{cursor:pointer}
-.map-version-row{flex-basis:100%;display:flex;justify-content:flex-end}
-.version-list{list-style:none;margin:0;padding:0}
-.version-list>li{border-top:1px solid var(--line);padding:12px 0}
-.version-list>li:first-child{border-top:0;padding-top:0}
-.version-list time{display:block;color:var(--green)}
-.version-entries{list-style:none;display:grid;gap:9px;margin:8px 0 0;padding:0 0 0 10px;border-left:2px solid var(--line)}
-.map-top button:hover,.map-top select:hover{background:#eef5ef}
-.map-top button[aria-pressed=true]{background:#264e41;color:#fff;border-color:#264e41}
-.map-status{position:absolute;z-index:799;top:51px;right:10px;width:max-content;max-width:calc(100% - 61px);padding:6px 8px;border-radius:5px;background:#fffaf0;color:#6a4f20;box-shadow:0 1px 6px #39453920;font-size:11px}
-.map-status[hidden]{display:none}
-.terrain-label{pointer-events:none;white-space:nowrap;text-align:center;color:#595e53;font:650 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-shadow:0 1px 2px #fffdf7,0 -1px 2px #fffdf7}
-.terrain-label span{display:inline-block;transform:translate(-50%,-50%)}
-.terrain-label.water{color:#3b6372;letter-spacing:.09em}
-.map-legend{z-index:800;position:absolute;right:10px;bottom:30px;display:grid;gap:5px;background:#fffffff0;border:1px solid #d4dbd6;border-radius:7px;box-shadow:0 2px 7px #263d3220;padding:8px 10px;color:#253632;font-size:11.5px;pointer-events:none}
-.map-legend div{display:flex;align-items:center;gap:7px}
-.map-legend i{width:9px;height:9px;border-radius:50%;background:var(--phase);display:inline-block}
-.map-legend .dash{height:0;width:11px;border-top:2px dashed var(--skip);border-radius:0;background:none}
-.map-legend .stay-dot{background:var(--stay)}
-.map-legend .skip-dot{background:var(--skip)}
-.out{--phase:var(--out)}
-.loop{--phase:var(--loop)}
-.back{--phase:var(--back)}
-.leaflet-container{font-family:inherit}
-.leaflet-container .leaflet-control-attribution{color:#394c45;font-size:9px}
-.leaflet-control-attribution a{color:#235d53}
-.leaflet-tooltip.poi-label{font-weight:780;font-size:11px;padding:1px 4px;background:#fffffff3;color:#283833;box-shadow:0 1px 4px #1528202a;border-color:#fff}
-.leaflet-tooltip.poi-label::before{display:none}
-.map-pin{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:2px solid #fff;background:var(--pin);color:#fff;font-size:12px;font-weight:820;box-shadow:0 1px 5px #15282045}
-.map-pin.secondary{width:13px;height:13px;border-width:2px}
-.leaflet-marker-icon:focus .map-pin{outline:2px solid #253632;outline-offset:2px}
-.map-stage{position:relative;height:100%}
-.mobile-shortcuts,.map-tools{display:none}
-@media(max-width:840px),(max-width:1000px) and (pointer:coarse){
- html,body{height:auto}
- .workspace{height:auto;min-height:100svh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"head" "nav" "map" "body"}
- .roadbook,.book-top{display:contents}
- .book-head{grid-area:head;padding:15px 16px 10px}
- .book-head h1{font-size:clamp(19px,5.65vw,22px);text-wrap:balance}
- .book-head .period{font-size:13px;margin-top:5px}
- .book-head .summary{font-size:11.5px;margin-top:4px}
- .book-nav{grid-area:nav;position:sticky;top:0;z-index:1100;background:var(--paper);box-shadow:0 2px 6px #172c2310}
- .day-nav{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:57px;gap:6px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;border-bottom:0;padding:6px 14px 4px}
- .day-nav::-webkit-scrollbar{display:none}
- .day-nav button{min-height:44px;font-size:13px}
- .day-nav button span{font-size:10px}
- .mobile-shortcuts{display:grid;grid-template-columns:1fr 1fr;padding:0 14px;border-bottom:1px solid var(--line)}
- .mobile-shortcuts button,.map-tools button{min-height:44px;border:0;background:none;color:var(--green);font-size:13px;font-weight:750}
- .mobile-shortcuts button:first-child{position:relative}
- .mobile-shortcuts button:first-child::after{content:"";position:absolute;right:0;top:13px;bottom:13px;border-right:1px solid var(--line)}
- .book-scroll{grid-area:body;min-height:calc(100svh - var(--mobile-nav-height,100px) - 6px);overflow:visible;scrollbar-gutter:auto;border-top:1px solid var(--line)}
- .content,.book-foot{padding-left:16px;padding-right:16px}
- .content{padding-top:16px}
- .day-title{font-size:21px}
- .date-line{font-size:13px}
- .overview-note,.night-summary,.overview-list button small{font-size:13px}
- .overview-list button{min-height:54px}
- .overview-list button strong,.leg-title,.stay strong{font-size:15px}
- .leg-button{gap:8px;padding:10px;min-height:54px}
- .leg-km,.leg-detail,.stay p,.evening-note,.notes li{font-size:13px;line-height:1.6}
- .stay .hotel-address{padding:8px 0;font-size:13px}
- .leg-mode,.night-badge{font-size:11px}
- .service-panel,.road-types{font-size:13px}
- .service-panel a{min-height:44px}
- .map-pane .road-label{font-size:10px}
- .leg-tools a{min-height:44px;padding:0 10px;font-size:13px}
- .route-note{font-size:12px}
- .evening-note{padding:8px 10px}
- .notes h3{font-size:16px}
- .notes li{padding-top:8px}
- .steps button,.book-foot summary{min-height:44px;font-size:13px}
- .steps button{padding:6px 10px}
- .leg-scene{min-height:44px;font-size:12px}
- .scene-body{font-size:14px;padding-left:14px;padding-right:14px}
- .scene-links a{min-height:44px}
- .scene-head{padding-left:14px}
- .book-foot summary{padding:12px 0}
- .map-pane,.content{scroll-margin-top:calc(var(--mobile-nav-height,100px) + 6px)}
- .map-stage{height:clamp(234px,35svh,350px)}
- .map-pane.map-expanded .map-stage{height:clamp(280px,65svh,620px)}
- .map-pane:not(.map-expanded) #map,.map-pane:not(.map-expanded) #map .leaflet-marker-icon{touch-action:pan-y}
- .map-pane:not(.map-expanded) .leaflet-control-zoom{display:none}
- .map-tools{display:flex;align-items:center;justify-content:space-between;background:#f8faf7;padding:0 12px}
- .map-tools button{padding:0 8px}
- #map-expand{padding:0 10px;border-radius:6px}
- #map-expand[aria-expanded=true],#map-legend-toggle[aria-expanded=true]{background:var(--sage)}
- .map-legend{bottom:30px;right:8px;padding:8px;gap:5px;font-size:11.5px}
- .map-legend:not(.is-visible){display:none}
- .map-legend i{width:7px;height:7px}
- .map-top{top:7px;right:7px}
- .map-top button,.map-top select{padding:4px 8px;min-height:40px}
- .terrain-label{font-size:10px;letter-spacing:.08em}
- .map-status{position:static;width:auto;max-width:none;border-radius:0;padding:4px 16px;box-shadow:none;font-size:11px}
- .leaflet-container .leaflet-control-zoom a{width:36px;height:38px;line-height:38px}
- .leaflet-container .leaflet-control-scale{margin-bottom:40px}
- #map.has-amap .leaflet-control-scale{margin-bottom:40px}
- .leaflet-tooltip.poi-label.overview-minor{display:none}
- .leaflet-tooltip.poi-label.leaflet-interactive{cursor:pointer}
- @media(max-height:500px){
-  .map-stage{height:40svh}
-  .map-pane.map-expanded .map-stage{height:max(180px,calc(100svh - 162px))}
- }
-}
-@media(max-width:420px){
- .leaflet-control-attribution{max-width:min(94vw,350px);text-align:right}
- .leaflet-tooltip.poi-label{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0ms!important}}
-</style>
+<link rel="stylesheet" href="./glass.css">
+<script src="./light-beam.js"></script>
 <link rel="stylesheet" href="./ledger.css">
 <script src="./ledger.js" defer></script>
 <script src="./amap-basemap.js"></script>
 </head>
 <body>
+<svg class="liquid-glass-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="liquid-glass-refract" x="-8%" y="-16%" width="116%" height="132%" color-interpolation-filters="sRGB">
+   <!-- The neutral center passes the map through. Red and green bend the two axes at the bevel. -->
+   <feImage href="data:image/png;base64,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" x="0" y="0" width="380" height="46" preserveAspectRatio="none" result="bevel"/>
+   <feDisplacementMap in="SourceGraphic" in2="bevel" scale="14" xChannelSelector="R" yChannelSelector="G" result="lens"/>
+   <feColorMatrix in="bevel" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="height"/>
+   <feGaussianBlur in="height" stdDeviation=".65" result="curvature"/>
+   <feSpecularLighting in="curvature" surfaceScale="3" specularConstant=".36" specularExponent="23" lighting-color="#fff8eb" result="shine">
+    <feDistantLight azimuth="223" elevation="42"/>
+   </feSpecularLighting>
+   <feComposite in="shine" in2="lens" operator="in" result="edge"/>
+   <feBlend in="lens" in2="edge" mode="screen"/>
+  </filter>
+ </defs>
+</svg>
 <main class="workspace">
- <aside class="roadbook" aria-label="青甘大环线逐日路书">
+ <aside class="roadbook liquid-surface" aria-label="青甘大环线逐日路书">
   <div class="book-top">
    <header class="book-head">
-    <h1>杭州出发 · 青甘大环线自驾路书</h1>
+    <div class="head-row"><span class="trip-mark"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="m2 20 9-15 5 9 4-7 10 13Z M8 10l3 3 3-3"/></svg>杭州出发 · 自驾路书</span><div class="head-actions"><button type="button" id="sidebar-toggle" aria-expanded="true" aria-controls="immersive-pill" title="收起侧栏" aria-label="收起侧栏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button></div></div>
+    <h1>青甘大环线</h1>
     <p class="period">2027 年 2 月 4–13 日 · 2 月 14 日凌晨到家</p>
     <p class="summary">杭州 → 天水 → 西宁 → 敦煌 → 张掖 → 西安 → 杭州</p>
    </header>
@@ -947,17 +727,19 @@ body:has(.scene-dialog[open]){overflow:hidden}
   <div class="map-stage" id="map-stage">
    <div id="amap-basemap" hidden></div>
    <div id="map" aria-label="青甘自驾路线地图"></div>
-  <div class="map-top" role="group" aria-label="地图范围和底图">
-   <button type="button" id="map-all" aria-pressed="true">全程</button>
-   <button type="button" id="map-loop" aria-pressed="false">青甘段</button>
+  <div class="map-glass-sheen" aria-hidden="true"></div>
+  <div class="map-top liquid-surface" role="group" aria-label="地图范围和底图">
+   <div class="scope-control"><button type="button" id="map-all" aria-pressed="true">全程</button>
+   <button type="button" id="map-loop" aria-pressed="false">青甘段</button></div>
    <select id="map-basemap" aria-label="切换地图底图">
     <option value="relief">地形图</option>
     <option value="roads">道路图</option>
     <option value="satellite">卫星图</option>
    </select>
+   <button type="button" id="beam-toggle" data-mode="soft">顶光 · 柔和</button>
    <div class="map-version-row"><button type="button" id="map-versions" aria-haspopup="dialog" aria-controls="version-dialog">版本日志</button></div>
   </div>
-  <div class="map-legend" id="map-legend" aria-label="地图图例">
+  <div class="map-legend liquid-surface" id="map-legend" aria-label="地图图例">
    <div class="out"><i></i>去程 D1–2</div>
    <div class="loop"><i></i>青甘段 D3–9 上午</div>
    <div class="back"><i></i>返程 D9–10</div>
@@ -968,13 +750,16 @@ body:has(.scene-dialog[open]){overflow:hidden}
    <div><i class="skip-dot"></i>可选停留／路过</div>
    <div><i class="dash"></i>路段示意</div>
   </div>
-  </div>
   <div class="map-tools" role="group" aria-label="地图显示选项">
    <button type="button" id="map-legend-toggle" aria-expanded="false" aria-controls="map-legend">地图图例</button>
+   <details class="map-credits"><summary aria-label="地图来源与版权">© OpenStreetMap</summary><div id="mobile-attribution"></div></details>
    <button type="button" id="map-expand" aria-expanded="false" aria-controls="map-stage">展开地图</button>
+  </div>
+  <div class="map-caption"><span class="compass" aria-label="正北">N<i></i></span><div><small id="map-caption-phase">全程路线</small><strong id="map-caption-title">杭州至河西走廊</strong></div></div>
   </div>
   <p class="map-status" id="map-status" role="status" hidden></p>
  </section>
+ <div class="liquid-surface" id="immersive-pill" hidden><button type="button" id="pill-prev" aria-label="上一天">‹</button><button type="button" id="pill-expand">展开路书</button><span id="pill-summary"></span><button type="button" id="pill-next" aria-label="下一天">›</button></div>
 </main>
 <dialog class="scene-dialog" id="version-dialog" aria-labelledby="version-title">
  <header class="scene-head">
@@ -1022,7 +807,7 @@ body:has(.scene-dialog[open]){overflow:hidden}
 </dialog>
 <dialog class="scene-dialog" id="scene-dialog" aria-labelledby="scene-dialog-title">
  <header class="scene-head">
-  <h2 id="scene-dialog-title"></h2>
+  <div class="scene-heading"><h2 id="scene-dialog-title"></h2><span class="scene-area"></span></div>
   <button class="scene-close" type="button" aria-label="关闭景区信息" autofocus>×</button>
  </header>
  <div class="scene-body" id="scene-dialog-body"></div>
@@ -1082,9 +867,10 @@ body:has(.scene-dialog[open]){overflow:hidden}
      <div><h3>按日期</h3><dl id="ledger-by-day" class="ledger-stats"></dl></div>
      <div><h3>按类别</h3><dl id="ledger-by-category" class="ledger-stats"></dl></div>
     </div>
-    <button type="button" class="ledger-primary" id="ledger-export" disabled>导出全程 CSV</button>
+    <div class="backup-actions"><button type="button" class="ledger-primary" id="ledger-export" disabled>导出全程 CSV</button>
+    <button type="button" id="ledger-backup">导出 JSON 备份</button><button type="button" id="ledger-import">导入 JSON 备份</button><input hidden type="file" id="ledger-backup-file" accept=".json,application/json"></div>
    </section>
-   <p class="ledger-privacy">截图在当前浏览器识别。账目也保存在当前浏览器，可导出 CSV。</p>
+   <p class="ledger-privacy">截图在当前浏览器识别。账目也保存在当前浏览器，可导出 CSV 或 JSON 备份。</p>
   </div>
  </div>
 </dialog>
@@ -1424,11 +1210,18 @@ const ticketInfo=JSON.parse(document.getElementById('ticket-data').textContent);
 const driveInfo=JSON.parse(document.getElementById('drive-data').textContent);
 const {days,places,fallback,roads,scenes,amap,hotels}=trip;
 const mobile=matchMedia('(max-width:840px),(max-width:1000px) and (pointer:coarse)');
+function placeExpenseShortcut(){
+ const shortcut=document.getElementById('expense-shortcut');
+ if(mobile.matches) document.querySelector('.mobile-shortcuts').append(shortcut);
+ else document.querySelector('.head-actions').prepend(shortcut);
+}
+placeExpenseShortcut();
+mobile.addEventListener('change',placeExpenseShortcut);
 const ua=navigator.userAgent;
 const appleMobile=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const androidMobile=/Android|HarmonyOS|OpenHarmony/i.test(ua)||navigator.userAgentData?.platform==='Android';
 const amapApp=appleMobile?'iosamap://path':androidMobile?'amapuri://route/plan/':'';
-const colors={out:'#c75b24',loop:'#236b9f',back:'#69539a',stay:'#664798',home:'#243d35',skip:'#6e7277',pass:'#6e7277'};
+const colors={out:'#d1743e',loop:'#327ba4',back:'#795e9f',stay:'#745a98',home:'#243d35',skip:'#7a807e',pass:'#7a807e'};
 const mainPins=['hangzhou','tianshui','xining','delhi','da','dun','jia','zhangye','danxia','xian'];
 const nearbyPins=['xining','taer','erl','chaka','delhi','qarhan','da','jade','hei','sugan','dun','yadan','jia','zhangye','danxia'];
 const moreLabels=new Set(['delhi','da','jia','zhangye','qarhan','taer','jade','chaka','sugan','yadan']);
@@ -1504,7 +1297,19 @@ function amapRoute(day,index){
  return `<a href="${escapeHTML(amapRouteUrl(from,to,via))}"${target} aria-label="${escapeHTML(detail)}">${label} <span aria-hidden="true">↗</span></a>`;
 }
 
-const map=L.map('map',{zoomControl:true,preferCanvas:false,minZoom:3,maxZoom:16,zoomSnap:.5,scrollWheelZoom:true}).setView([35.8,106.2],5);
+const map=L.map('map',{zoomControl:false,zoomAnimation:false,preferCanvas:false,minZoom:3,maxZoom:16,zoomSnap:.25,scrollWheelZoom:true}).setView([35.8,106.2],5);
+L.control.zoom({position:'bottomright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map);
+initializeGlassSurfaces(mobile);
+const beam=createLightBeamOverlay(map,document.getElementById('map-stage'));
+const beamButton=document.getElementById('beam-toggle');
+const beamLabels={soft:'柔和',vivid:'鲜明',off:'关'};
+beamButton.addEventListener('click',()=>{
+ const modes=Object.keys(beamLabels);
+ const mode=modes[(modes.indexOf(beamButton.dataset.mode)+1)%modes.length];
+ beamButton.dataset.mode=mode;
+ beamButton.textContent='顶光 · '+beamLabels[mode];
+ beam.setMode(mode);
+});
 const amapBasemapConfig={"key":"019da6d31583c69cc46d822099d681b6","serviceHost":"https://qinggan-amap-proxy.zjc530180089.workers.dev/_AMapService"};
 const amapBasemap=amapBasemapConfig.key && amapBasemapConfig.serviceHost
  ? createAmapBasemap(map,document.getElementById('amap-basemap'),amapBasemapConfig,onAmapState)
@@ -1616,6 +1421,22 @@ addEventListener('online',()=>{if((selectedTiles && !tilesVisible)||amapState===
 addEventListener('offline',()=>{if((selectedTiles && !tilesVisible)||amapState==='loading') setBasemap(basemapSelect.value);});
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">路线 OSRM</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">地图纠错</a>');
+const attribution=map.attributionControl.getContainer();
+const attributionCorner=attribution.parentElement;
+const creditPanel=mapPane.querySelector('.map-credits');
+function placeAttribution(){
+ if(mobile.matches) document.getElementById('mobile-attribution').append(attribution);
+ else attributionCorner.append(attribution);
+}
+placeAttribution();
+mobile.addEventListener('change',placeAttribution);
+creditPanel.addEventListener('toggle',()=>{
+ if(creditPanel.open){
+  legend.classList.remove('is-visible');
+  legendButton.setAttribute('aria-expanded','false');
+ }
+ scheduleArrows();
+});
 L.control.scale({position:'bottomleft',imperial:false,maxWidth:105}).addTo(map);
 for(const [name,z] of [['routeCasing',410],['routeLine',420],['roadHighlight',425],['routeArrows',430],['roadLabels',440]]){
  map.createPane(name);
@@ -1630,6 +1451,10 @@ const roadLabelLayer=L.layerGroup().addTo(map);
 const roadHighlightLayer=L.layerGroup().addTo(map);
 const roadLabels=new Map();
 let selectedRoad=null;
+const serviceMarkers=new Map();
+const mainLines=new Map();
+const previewLayer=L.layerGroup().addTo(map);
+let previewDay=null;
 let directionPaths=[];
 let arrowFrame=0;
 
@@ -1639,7 +1464,8 @@ function scheduleArrows(){
   arrowFrame=0;
   directionLayer.clearLayers();
   const size=map.getSize();
-  layoutRoadLabels(size);
+  const labelBoxes=positionPoiLabels();
+  layoutRoadLabels(size,labelBoxes);
   for(const {coords,color,active} of directionPaths){
    const pixels=coords.map(coord=>map.latLngToContainerPoint(coord));
    const lengths=[0];
@@ -1696,29 +1522,70 @@ function drawRoadHighlight(){
  if(!road) return;
  const style={pane:'roadHighlight',interactive:false};
  L.polyline(road.paths,{...style,className:'road-highlight-outline',weight:11,color:'#fff9eb',opacity:.94}).addTo(roadHighlightLayer);
- L.polyline(road.paths,{...style,className:'road-highlight',weight:8,color:'#ed912c'}).addTo(roadHighlightLayer);
+ L.polyline(road.paths,{...style,className:'road-highlight',weight:7,color:colors[road.phase]}).addTo(roadHighlightLayer);
+ L.polyline(road.paths,{...style,className:'route-shimmer',weight:1.8,color:'#fff9ef',opacity:.85,dashArray:'32 18'}).addTo(roadHighlightLayer);
 }
 function selectRoad(id){
  selectedRoad=selectedRoad===id?null:id;
+ updateBeam();
  drawRoadHighlight();
  for(const button of map.getContainer().querySelectorAll('button[data-road-label]')){
   button.setAttribute('aria-pressed',String(button.dataset.roadLabel===selectedRoad));
  }
 }
-function layoutRoadLabels(size){
+const roadbookEl=document.querySelector('.roadbook');
+function leftInset(){
+ return mobile.matches?0:document.body.classList.contains('sidebar-collapsed')?0:roadbookEl.getBoundingClientRect().width+22;
+}
+function overlap(a,b,gap=3){return a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;}
+function mapObstacles(){
+ return [...mapPane.querySelectorAll('.map-top,.map-status,.map-legend,.map-tools button,.map-credits,.map-caption,.leaflet-control-zoom')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
+}
+function positionPoiLabels(){
+ const frame=map.getContainer().getBoundingClientRect();
+ const left=frame.left+leftInset()+3, right=frame.right-3;
+ const used=mapObstacles();
+ for(const marker of map.getContainer().querySelectorAll('.map-pin,.service-pin,.sunset-badge')){
+  used.push(marker.getBoundingClientRect());
+ }
+ const labels=[...map.getContainer().querySelectorAll('.poi-label')];
+ // The westernmost park gets first choice at the edge of the loop.
+ labels.sort((a,b)=>Number(b.textContent==='敦煌雅丹地质公园')-Number(a.textContent==='敦煌雅丹地质公园'));
+ for(const el of labels){
+  el.style.translate='';el.style.visibility='';
+  const box=el.getBoundingClientRect();
+  if(!box.width||box.right<left-80||box.left>right+80||box.bottom<frame.top||box.top>frame.bottom) continue;
+  const clampX=delta=>Math.max(left-box.left,Math.min(delta,right-box.right));
+  const offsets=[clampX(0)];
+  if(box.left<left||box.right>right) offsets.unshift(clampX(box.left<left?box.width+38:-box.width-38));
+  let placed=false;
+  placement: for(const dy of [0,-8,8,-12,12,-18,18,-24,24,-36,36,-48,48,-60,60,-70,70]){
+   for(const dx of offsets){
+    const rect={left:box.left+dx,right:box.right+dx,top:box.top+dy,bottom:box.bottom+dy};
+    if(rect.top<frame.top+4||rect.bottom>frame.bottom-12||used.some(other=>overlap(rect,other,1))) continue;
+    el.style.translate=dx+'px '+dy+'px';used.push(rect);placed=true;break placement;
+   }
+  }
+  if(!placed) el.style.visibility='hidden';
+ }
+ return used;
+}
+function layoutRoadLabels(size,occupied){
  const focused=map.getContainer().querySelector('button[data-road-label]:focus')?.dataset.roadLabel;
  roadLabelLayer.clearLayers();
- const occupied=[];
- const inset=mobile.matches?8:55;
- const topControls=mobile.matches?78:73;
+ const frame=map.getContainer().getBoundingClientRect();
  for(const [id,{text,positions}] of roadLabels){
-  const width=14+Array.from(text).reduce((n,c)=>n+(c.charCodeAt(0)>127?11:6),0);
+  const match=text.match(/\b([GXSY]\d+[A-Z]?)\s*(.*)/i);
+  const code=match?match[1]:text;
+  const full=match?match[2]:'';
+  const width=18+Array.from(code).reduce((n,c)=>n+(c.charCodeAt(0)>127?11:6),0);
   for(const position of positions){
    const {x,y}=map.latLngToContainerPoint(position);
-   if(x-width/2<inset||x+width/2>size.x-inset||y<topControls||y>size.y-18) continue;
-   if(occupied.some(p=>Math.abs(p.x-x)<(p.width+width)/2+8&&Math.abs(p.y-y)<23)) continue;
-   occupied.push({x,y,width});
-   const icon=L.divIcon({className:'',html:`<button type="button" class="road-label" data-road-label="${escapeHTML(id)}" aria-pressed="${selectedRoad===id}" title="点击高亮对应道路，再点取消">${escapeHTML(text)}</button>`,iconSize:[0,0]});
+   if(x-width/2<leftInset()+5||x+width/2>size.x-5||y<33||y>size.y-16) continue;
+   const box={left:frame.left+x-width/2,right:frame.left+x+width/2,top:frame.top+y-30,bottom:frame.top+y-8};
+   if(occupied.some(p=>overlap(p,box))) continue;
+   occupied.push(box);
+   const icon=L.divIcon({className:'',html:`<button type="button" class="road-label" data-road-label="${escapeHTML(id)}" aria-label="${escapeHTML(text)}" aria-pressed="${selectedRoad===id}"><span class="road-code">${escapeHTML(code)}</span><span class="road-full">${full?'&nbsp;'+escapeHTML(full):''}</span></button>`,iconSize:[0,0]});
    const marker=L.marker(position,{icon,pane:'roadLabels',interactive:false,keyboard:false}).addTo(roadLabelLayer);
    const button=marker.getElement().querySelector('button');
    L.DomEvent.disableClickPropagation(button);
@@ -1735,25 +1602,20 @@ function layoutRoadLabels(size){
  }
 }
 map.on('moveend resize',scheduleArrows);
-const labelDir={tianshui:'bottom',xian:'right',xining:'right',taer:'bottom',erl:'bottom',da:'top',jade:'bottom',zhangye:'left',danxia:'left',dun:'top',museum:'left',mingsha:'bottom',chaka:'bottom',sugan:'bottom',yadan:'left',yumenguan:'top',yangguan:'bottom'};
+const labelDir={tianshui:'bottom',xian:'right',xining:'top',taer:'bottom',erl:'bottom',da:'top',jade:'bottom',zhangye:'right',danxia:'left',dun:'top',market:'right',museum:'left',mingsha:'bottom',chaka:'bottom',sugan:'bottom',yadan:'left',yumenguan:'top',yangguan:'bottom'};
 
 function legPath(day,index){
  return roads[day.id]?.[index]||[coord(day.stops[index]),coord(day.stops[index+1])];
 }
-function dayBounds(day){
- return L.latLngBounds(day.legs.flatMap((_,i)=>legPath(day,i)));
-}
 function mapView(){
  map.invalidateSize({pan:false});
  const day=days[state.day-1];
- if(day && state.scope==='day'){
-  const bounds=state.leg===null?dayBounds(day):L.latLngBounds(legPath(day,state.leg));
-  map.fitBounds(bounds,{paddingTopLeft:mobile.matches?[35,39]:[48,44],paddingBottomRight:mobile.matches?[44,45]:[146,49],maxZoom:day.local?12:10,animate:false});
-  return;
- }
+ const leftPad=document.body.classList.contains('sidebar-collapsed')?64:roadbookEl.getBoundingClientRect().width+64;
+ const dayView=day&&state.scope==='day';
  const ids=state.scope==='loop'?nearbyPins:mainPins;
- const bounds=L.latLngBounds(ids.map(coord));
- map.fitBounds(bounds,{paddingTopLeft:[mobile.matches?22:62,45],paddingBottomRight:[mobile.matches?28:146,46],maxZoom:8,animate:false});
+ const paths=dayView?(state.leg===null?day.legs.flatMap((_,i)=>legPath(day,i)):legPath(day,state.leg)):ids.map(coord);
+ const bounds=L.latLngBounds(amapState==='ready'?paths.map(amapBasemap.projectPoint):paths);
+ map.fitBounds(bounds,{paddingTopLeft:mobile.matches?[32,54]:[leftPad,74],paddingBottomRight:mobile.matches?[36,56]:[188,72],maxZoom:dayView?(day.local?12:10):8,animate:false});
 }
 function syncMapGestures(){
  const canPan=!mobile.matches||mapPane.classList.contains('map-expanded');
@@ -1774,6 +1636,55 @@ function revealDate(button){
  if(dateButton.left<frame.left+inset) nav.scrollLeft+=dateButton.left-frame.left-inset;
  else if(dateButton.right>frame.right-inset) nav.scrollLeft+=dateButton.right-frame.right+inset;
 }
+function parseFirstClock(text){
+ const match=text.match(/(\d{1,2}):(\d{2})/);
+ return match?Number(match[1])*60+Number(match[2]):null;
+}
+function sunsetSplit(day,index,coords){
+ if(!['expected','possible','likely'].includes(day.night[0])) return null;
+ const leg=day.legs[index];
+ const departure=day.id===1?480:day.id===10?630:parseFirstClock(leg[3]);
+ if(departure===null||!leg[4]) return null;
+ const stops=driveInfo.stops[day.id]?.stops||[];
+ function drivingAt(clock){
+  let elapsed=parseFirstClock(clock)-departure;
+  for(const stop of stops){
+   if(elapsed<=stop.minute) break;
+   elapsed=Math.max(stop.minute,elapsed-stop.stop);
+  }
+  return elapsed;
+ }
+ const sunset=drivingAt(day.daylight[1]),dusk=drivingAt(day.daylight[2]);
+ if(sunset>leg[4]) return null;
+ if(dusk<=0) return {night:coords,daylight:[],point:null,twilight:[]};
+ const lengths=[0];
+ for(let i=1;i<coords.length;i++) lengths.push(lengths[i-1]+map.distance(coords[i-1],coords[i]));
+ function pathIndex(minutes){
+  const offset=lengths.at(-1)*Math.max(0,Math.min(1,minutes/leg[4]));
+  let i=1;
+  while(i<coords.length-1&&lengths[i]<offset) i++;
+  return Math.min(coords.length-1,i-1+(offset-lengths[i-1])/(lengths[i]-lengths[i-1]||1));
+ }
+ const cut=pathIndex(sunset);
+ const night=clipRoad(coords,cut,coords.length-1);
+ const twilight=[];
+ const steps=10;
+ for(let i=0;i<steps;i++){
+  const from=pathIndex(sunset+(dusk-sunset)*i/steps);
+  const to=pathIndex(sunset+(dusk-sunset)*(i+1)/steps);
+  if(to>from) twilight.push({coords:clipRoad(coords,from,to),fraction:(i+.5)/steps});
+ }
+ return {night,daylight:clipRoad(coords,0,cut),point:sunset>=0?night[0]:null,twilight};
+}
+function updateBeam(){
+ const day=days[(previewDay||state.day)-1];
+ const road=roadLabels.get(selectedRoad);
+ const indices=day?(state.leg===null?day.legs.map((_,i)=>i):[state.leg]):[];
+ const coordsList=road?.paths||indices.map(i=>{
+  const path=legPath(day,i);return amapState==='ready'?amapBasemap.projectPath(path):path;
+ });
+ beam.setTarget({coordsList,phase:road?.phase||day?.legPhases?.[state.leg]||day?.phase||'loop',mode:day?'spotlight':'ambient'});
+}
 function drawLeg(day,index,muted){
  const aligned=Boolean(roads[day.id]?.[index]);
  const active=state.day===day.id&&!muted;
@@ -1781,20 +1692,45 @@ function drawLeg(day,index,muted){
  const weight=selected?8:active?6:4.5;
  const path=legPath(day,index);
  const coords=amapState==='ready'?amapBasemap.projectPath(path):path;
- const opacity=muted?.34:.95;
+ const opacity=muted?.22:.96;
  const phase=day.legPhases?.[index]||day.phase;
  const color=aligned?colors[phase]:colors.skip;
+ const glow={out:'#f7bc75',loop:'#85cbf0',back:'#c7afe8'}[phase];
  const dashArray=!aligned?'5 6':phase==='back'&&state.scope==='all'?'14 5':undefined;
- L.polyline(coords,{pane:'routeCasing',weight:weight+2,color:'white',opacity:muted?.16:.88,interactive:false}).addTo(routeLayer);
+ const casing=L.polyline(coords,{pane:'routeCasing',className:active?'route-bloom':'',weight:weight+(active?7:2),color:active?glow:'#fffdf6',opacity:muted?.12:active?.56:.86,interactive:false}).addTo(routeLayer);
+ if(active) casing.getElement()?.style.setProperty('--glow',glow);
  const line=L.polyline(coords,{pane:'routeLine',weight,color,opacity,dashArray,interactive:!muted,lineCap:'round'}).addTo(routeLayer);
+ if(!mainLines.has(day.id)) mainLines.set(day.id,[]);
+ mainLines.get(day.id).push(line);
  if(!muted){
-  directionPaths.push({coords,color,active});
+  const split=active?sunsetSplit(day,index,coords):null;
+  if(split){
+   L.polyline(split.night,{pane:'routeCasing',color:'#f3bb79',weight:weight+5,opacity:.65,interactive:false}).addTo(routeLayer);
+   L.polyline(split.night,{pane:'routeLine',color:'#4c5c8a',weight,opacity,interactive:false}).addTo(routeLayer);
+   const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+   for(const strip of split.twilight){
+    const twilight=[76,92,138].map((v,i)=>Math.round(rgb[i]+(v-rgb[i])*strip.fraction));
+    L.polyline(strip.coords,{pane:'routeLine',color:`rgb(${twilight.join(',')})`,weight,opacity:1,interactive:false}).addTo(routeLayer);
+   }
+   if(split.point){
+    const icon=L.divIcon({className:'',html:`<span class="sunset-badge">☀ ${day.daylight[1]} 日落</span>`,iconSize:[0,0],iconAnchor:[32,-24]});
+    L.marker(split.point,{icon,pane:'roadLabels',interactive:false,keyboard:false}).addTo(routeLayer);
+   }
+  }
+  if(active){
+   L.polyline(coords,{pane:'routeLine',color:'#fff9ef',weight:1.8,opacity:.78,interactive:false}).addTo(routeLayer);
+   L.polyline(coords,{pane:'routeLine',className:'route-shimmer',color:'white',weight:2.2,opacity:.58,dashArray:'8 142',interactive:false}).addTo(routeLayer);
+  }
+  if(split){
+   if(split.daylight.length>1) directionPaths.push({coords:split.daylight,color,active});
+   directionPaths.push({coords:split.night,color:'#4c5c8a',active});
+  }else directionPaths.push({coords,color,active});
   const [a,b,k,,minutes]=day.legs[index];
   const time=driveTime(minutes);
   const roadData=driveInfo.roads[day.id][index];
   if(active){
    for(const [kind,name,point,ranges,id] of roadData.labels){
-    if(!roadLabels.has(id)) roadLabels.set(id,{text:[kind,name].filter(Boolean).join(' '),positions:[],paths:[]});
+    if(!roadLabels.has(id)) roadLabels.set(id,{text:[kind,name].filter(Boolean).join(' '),phase,positions:[],paths:[]});
     const road=roadLabels.get(id);
     road.positions.push(amapState==='ready'?amapBasemap.projectPoint(point):point);
     for(const [start,end] of ranges) road.paths.push(clipRoad(coords,start,end));
@@ -1846,9 +1782,20 @@ function drawService(stop,index){
  const marker=L.marker(position,{icon,title:stop.name,alt:stop.name,zIndexOffset:500}).addTo(markerLayer);
  marker.bindTooltip(`${escapeHTML(stop.name)} · ${fill?'换驾加油':'换驾休息'}`,{direction:'bottom',offset:[0,10]});
  marker.bindPopup(`<strong>${escapeHTML(stop.name)}</strong><br>${escapeHTML(stop.road)} · ${escapeHTML(stop.direction)}<br>累计约 ${stop.km} km · ${driveTime(stop.minute)}纯驾驶<br>${escapeHTML(stop.activity)} · 停约 ${stop.stop} 分钟<br><a href="${escapeHTML(serviceLink(stop))}" target="_blank" rel="noopener">高德搜同向服务区 ↗</a>`,{offset:[0,-7]});
+ serviceMarkers.set(index+1,marker);
+ marker.on('click',()=>highlightService(index+1,true));
+ marker.on('keypress',event=>{if(event.originalEvent.key==='Enter') highlightService(index+1,true);});
+}
+function highlightService(index,scroll){
+ for(const card of content.querySelectorAll('[data-service-index]')){
+  const active=+card.dataset.serviceIndex===index;
+  card.classList.toggle('current',active);
+  if(active&&scroll) card.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ }
 }
 function paintMap(){
  map.closePopup();
+ serviceMarkers.clear();mainLines.clear();previewLayer.clearLayers();previewDay=null;
  routeLayer.clearLayers(); markerLayer.clearLayers(); roadLabelLayer.clearLayers();
  directionPaths=[];
  roadLabels.clear();
@@ -1874,15 +1821,16 @@ function paintMap(){
  fullButton.setAttribute('aria-pressed',String(state.scope==='all'));
  loopButton.setAttribute('aria-pressed',String(state.scope==='loop'));
  drawRoadHighlight();
+ updateBeam();
  scheduleArrows();
 }
 function navHTML(){
- return '<button type="button" data-day="0" aria-pressed="true">全程<span>总览</span></button>'+days.map(d=>`<button type="button" data-day="${d.id}" aria-label="第 ${d.id} 天，${d.short}，${d.lunar}，${escapeHTML(d.title)}" aria-pressed="false">${d.short}<span>D${d.id}</span></button>`).join('');
+ return '<button type="button" data-day="0" aria-pressed="true">全程</button>'+days.map(d=>`<button type="button" class="${d.phase}" data-day="${d.id}" aria-label="第 ${d.id} 天，${d.short}，${d.lunar}，${escapeHTML(d.title)}" aria-pressed="false">D${d.id}<i aria-hidden="true"></i></button>`).join('');
 }
 function overview(){
  const expected=days.filter(d=>d.night[0]==='expected').length;
  const likely=days.filter(d=>['likely','possible'].includes(d.night[0])).length;
- return `<p class="overview-note">2 月 4 日 08:00 从杭州绿汀春晓东门出发，住天水。2 月 5 日除夕住西宁，2 月 14 日凌晨回杭州小区东门。全程参考约 ${amount(trip.distance)} 公里。</p>
+ return `<div class="overview-note"><div class="kpi-strip"><span><b>${days.length} 天</b>行程</span><span><b>≈ ${amount(trip.distance)}</b>公里</span><span><b>${expected} 天</b>预计夜路</span></div><p>2 月 4 日 08:00 从杭州绿汀春晓东门出发，住天水。2 月 5 日除夕住西宁，2 月 14 日凌晨回杭州小区东门。全程参考约 ${amount(trip.distance)} 公里。</p></div>
  <p class="night-summary">预计 ${expected} 天有夜路，另有 ${likely} 天可能摸黑抵达。</p>
  <ol class="overview-list">${days.map(d=>`<li class="${d.phase}"><button type="button" data-day="${d.id}"><span class="overview-date">${d.short}</span><span><strong>${escapeHTML(d.shortTitle)}</strong><small>${escapeHTML(d.stayLabel)}${nightBadge(d.night[0])}</small></span><span class="overview-distance">${amount(d.km)} km<span>${dayDriveTime(d)}</span></span></button></li>`).join('')}</ol>`;
 }
@@ -1909,14 +1857,13 @@ function renderSceneTicket(ticket){
  </section>`;
 }
 function renderSceneDescription(scene){
- const {photo,area,optional,description,info,photoLink}=scene;
+ const {photo,description,info,photoLink}=scene;
  const links=[[photoLink===info?'景区图文资料':'景区资料',info]];
  if(photoLink&&photoLink!==info) links.push(['景区照片来源',photoLink]);
  return `<section class="scene-description" aria-labelledby="scene-description-heading">
   <h3 id="scene-description-heading">${photo?.src?"景区照片与介绍":"景区介绍"}</h3>
-  <span class="scene-area">${escapeHTML(area)}${optional?' · 可选停留':''}</span>
   <p>${escapeHTML(description)}</p>
-  ${photo?.src?`<figure><img src="${escapeHTML(photo.src)}" alt="${escapeHTML(photo.alt||scene.name+'实景')}" decoding="async" width="${photo.width}" height="${photo.height}" style="object-position:${escapeHTML(photo.position||'center')}"><figcaption><a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.credit)}</a>${photo.license?` · <a href="${escapeHTML(photo.license)}" target="_blank" rel="noopener">许可</a>`:''}</figcaption></figure>`:''}
+  ${photo?.src?`<p class="photo-credit"><a href="${escapeHTML(photo.source)}" target="_blank" rel="noopener">${escapeHTML(photo.credit)}</a>${photo.license?` · <a href="${escapeHTML(photo.license)}" target="_blank" rel="noopener">照片许可</a>`:''}</p>`:''}
   ${sceneLinks(links)}
  </section>`;
 }
@@ -1925,6 +1872,14 @@ function openScene(id,opener){
  if(!scene||sceneDialog.open) return;
  if(scene.day!==state.day) setDay(scene.day);
  sceneOpener=opener;
+ const header=sceneDialog.querySelector('.scene-head');
+ header.querySelector('img')?.remove();
+ header.classList.toggle('has-photo',Boolean(scene.photo?.src));
+ if(scene.photo?.src){
+  const image=new Image();image.src=scene.photo.src;image.alt=scene.photo.alt||scene.name;
+  image.style.objectPosition=scene.photo.position||'center';header.prepend(image);
+ }
+ header.querySelector('.scene-area').textContent=scene.area+(scene.optional?' · 可选停留':'');
  sceneTitle.textContent=scene.name;
  sceneBody.innerHTML=renderSceneTicket(ticketInfo[id])+renderSceneDescription(scene);
  sceneDialog.showModal();
@@ -1958,6 +1913,12 @@ function renderStay(day){
   <p>入住 ${escapeHTML(hotel.checkIn)} ${escapeHTML(hotel.checkInTime)}后 · 退房 ${escapeHTML(hotel.checkOut)} ${escapeHTML(hotel.checkOutTime)}前</p>
  </section>`;
 }
+function fuelChart(plan){
+ const levels=[{label:'出发',fuel:70},...plan.stops.map((s,i)=>({label:'服'+(i+1),fuel:s.reserve,refuel:s.activity.includes('加满')})),{label:'终点',fuel:plan.finishFuel}];
+ const x=i=>8+i*284/(levels.length-1), y=fuel=>48-fuel/70*43;
+ const points=levels.flatMap((v,i)=>[x(i)+','+y(v.fuel),...(v.refuel?[x(i)+','+y(70)]:[])]);
+ return `<figure class="fuel-chart" aria-label="V60 预计余油轨迹，虚线为 15 L 安全红线"><svg viewBox="0 0 300 51" preserveAspectRatio="none" aria-hidden="true"><polygon points="8,51 ${points.join(' ')} 292,51" fill="#a7c2a658"/><path d="M0 ${y(15)}H300" stroke="#bc8648" stroke-dasharray="4 3"/><polyline points="${points.join(' ')}" fill="none" stroke="#51846a" stroke-width="2.4" stroke-linejoin="round"/>${levels.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v.fuel)}" r="2.8" fill="#fffdf4" stroke="#47785e"/>`).join('')}</svg><figcaption class="fuel-labels">${levels.map(v=>`<span>${v.label}<b>${v.fuel} L</b>${v.refuel?'<em>+加满</em>':''}</span>`).join('')}</figcaption></figure>`;
+}
 function renderServices(day){
  const plan=driveInfo.stops[day.id];
  if(!plan) return '';
@@ -1966,14 +1927,18 @@ function renderServices(day){
  const clock=minutes=>`${String(Math.floor(minutes/60)%24).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
  return `<section class="service-panel" aria-label="换驾与补给">
   <h3>换驾与补给</h3>
+  <div class="kpi-strip"><span>出发满箱<b>70 L</b></span><span>本段估耗<b>${plan.consumption.join('–')} L</b></span><span>安全红线<b>15 L</b></span></div>
+  ${fuelChart(plan)}
   <p>沃尔沃 V60 · 出发先加满 70 L · 参考油耗 6.2–6.8 L/100 km · 本段预计用油 ${plan.consumption[0]}–${plan.consumption[1]} L。</p>
   <p>按 ${clock(start)} 出发计，预计到站已含前几站休息时间，堵车和加油排队另计。余油按标注的加满站和 6.8 L/100 km 估算。留 15 L 余量时，一箱按约 810–890 km 规划，途中以油表为准。</p>
   <ol>${plan.stops.map((stop,i)=>{
    const eta=clock(start+stop.minute+rest);
    rest+=stop.stop;
-   return `<li><strong>服${i+1} · ${escapeHTML(stop.name)} · ${escapeHTML(stop.activity)}</strong>
+   return `<li data-service-index="${i+1}"><strong>服${i+1} · ${escapeHTML(stop.name)} · ${escapeHTML(stop.activity)}</strong>
     <p>${escapeHTML(stop.road)} · ${escapeHTML(stop.direction)}</p>
-    <p>约 ${eta} 到 · 累计 ${stop.km} km · 本班 ${driveTime(stop.shift)} · 停 ${stop.stop} 分钟 · 到站估余油 ${stop.reserve} L</p>
+    <div class="stop-metrics"><span>约 ${eta} 到</span><span>累计 ${stop.km} km</span><span>本班 ${driveTime(stop.shift)}</span><span>停 ${stop.stop} 分钟</span></div>
+    <p>到站估余油 ${stop.reserve} L</p><div class="reserve-track" aria-hidden="true"><i style="width:${stop.reserve/70*100}%"></i></div>
+    <button type="button" class="locate-service" aria-label="地图定位：${escapeHTML(stop.name)}">地图定位</button>
     <a href="${escapeHTML(serviceLink(stop))}" target="_blank" rel="noopener">高德搜同向服务区 ↗</a><a href="${escapeHTML(stop.source)}" target="_blank" rel="noopener">服务区资料 ↗</a>
    </li>`;
   }).join('')}</ol>
@@ -1986,7 +1951,7 @@ function dayHTML(day){
  return `<div class="${day.phase}">
   <p class="date-line"><strong>D${day.id} · <time datetime="${day.date}">${day.short}</time> ${day.weekday} · ${day.lunar}</strong><span class="day-distance">${amount(day.km)} km<span>${dayDriveTime(day)}</span></span></p>
   <h2 class="day-title"><i class="swatch" aria-hidden="true"></i>${escapeHTML(day.title)}</h2>
-  <div class="evening-note"><p>${escapeHTML(where)}日落 <strong>${sunset}</strong> · 约 <strong>${dusk}</strong> 天黑</p><p>${escapeHTML(nightNote)}</p></div>
+  <div class="evening-note"><p>☀ ${escapeHTML(where)}日落 <strong>${sunset}</strong> · ☾ 约 <strong>${dusk}</strong> 天黑</p><div class="daylight-track" aria-hidden="true"><i></i></div><p>${escapeHTML(nightNote)}</p></div>
   <ul class="leg-list">${day.legs.map(([a,b,k,mode,minutes],i)=>{
    const [m,...detail]=mode.split(' · ');
    const info=detail.join(' · ');
@@ -2008,6 +1973,13 @@ function repaintBook(){
   button.setAttribute('aria-pressed',String(selected));
   if(selected&&mobile.matches) revealDate(button);
  }
+ const day=days[state.day-1];
+ const caption=day?day.shortTitle:state.scope==='loop'?'西宁至七彩丹霞':'杭州至河西走廊';
+ document.getElementById('map-caption-title').textContent=caption;
+ document.getElementById('map-caption-phase').textContent=day?'D'+day.id+' · '+day.short:state.scope==='loop'?'青甘段':'全程路线';
+ document.getElementById('pill-summary').textContent=day?`D${day.id} ${day.shortTitle} · ${amount(day.km)} km · ${dayDriveTime(day)}`:`${state.scope==='loop'?'青甘段':'全程'} · ${caption}`;
+ document.getElementById('pill-prev').disabled=state.day<=1;
+ document.getElementById('pill-next').disabled=state.day>=days.length;
  content.innerHTML=state.day?dayHTML(days[state.day-1]):overview();
 }
 function setDay(id,leg=null,{keepHash=false}={}){
@@ -2041,6 +2013,21 @@ nav.addEventListener('click',event=>{
  if(wasReading) jumpTo(content);
 });
 content.addEventListener('click',event=>{
+ const card=event.target.closest('[data-service-index]');
+ if(card&&!event.target.closest('a')){
+  const index=+card.dataset.serviceIndex;
+  const marker=serviceMarkers.get(index);
+  if(marker){
+   if(mobile.matches) jumpTo(mapPane);
+   const popup=marker.getPopup();
+   popup.options.autoPan=false;
+   marker.openPopup();
+   popup.options.autoPan=true;
+   map.panTo(marker.getLatLng(),{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+   highlightService(index,false);
+  }
+  return;
+ }
  const target=event.target.closest('button');
  if(!target) return;
  if(target.hasAttribute('data-scene')){
@@ -2059,6 +2046,37 @@ content.addEventListener('click',event=>{
   nav.querySelector(`[data-day="${state.day}"]`)?.focus({preventScroll:true});
  }
 });
+function previewOverview(id){
+ if(mobile.matches||state.scope!=='all'||id===previewDay) return;
+ previewDay=id;
+ previewLayer.clearLayers();
+ if(id){
+  const day=days[id-1];
+  day.legs.forEach((_,i)=>{
+   const path=legPath(day,i);
+   L.polyline(amapState==='ready'?amapBasemap.projectPath(path):path,{pane:'routeLine',color:colors[day.phase],weight:6,interactive:false}).addTo(previewLayer);
+  });
+ }
+ for(const [day,lines] of mainLines) for(const line of lines){
+  line.setStyle({weight:day===id?6:4.5,opacity:id&&day!==id?.48:.96});
+ }
+ updateBeam();
+}
+content.addEventListener('pointerover',e=>previewOverview(Number(e.target.closest('.overview-list [data-day]')?.dataset.day)||null));
+content.addEventListener('pointerout',e=>previewOverview(Number(e.relatedTarget?.closest?.('.overview-list [data-day]')?.dataset.day)||null));
+const sidebarButton=document.getElementById('sidebar-toggle');
+function collapseSidebar(collapsed){
+ document.body.classList.toggle('sidebar-collapsed',collapsed);
+ roadbookEl.inert=collapsed;
+ sidebarButton.setAttribute('aria-expanded',String(!collapsed));
+ document.getElementById('immersive-pill').hidden=!collapsed;
+ (collapsed?document.getElementById('pill-expand'):sidebarButton).focus({preventScroll:true});
+ mapView();scheduleArrows();
+}
+sidebarButton.addEventListener('click',()=>collapseSidebar(true));
+document.getElementById('pill-expand').addEventListener('click',()=>collapseSidebar(false));
+document.getElementById('pill-prev').addEventListener('click',()=>setDay(Math.max(1,state.day-1)));
+document.getElementById('pill-next').addEventListener('click',()=>setDay(Math.min(days.length,state.day+1)));
 fullButton.addEventListener('click',()=>setMapScope('all'));
 loopButton.addEventListener('click',()=>setMapScope('loop'));
 document.getElementById('jump-map').addEventListener('click',()=>jumpTo(mapPane));
@@ -2072,19 +2090,23 @@ mapExpand.addEventListener('click',()=>{
  jumpTo(mapPane);
 });
 legendButton.addEventListener('click',()=>{
+ creditPanel.open=false;
  const visible=legend.classList.toggle('is-visible');
  legendButton.setAttribute('aria-expanded',String(visible));
+ scheduleArrows();
 });
 function readHash(){
  const match=location.hash.match(/^#day-(10|[1-9])$/);
  setDay(match?+match[1]:0,null,{keepHash:true});
 }
 addEventListener('hashchange',readHash);
-new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(document.getElementById('map'));
+new ResizeObserver(scheduleArrows).observe(live);
+new ResizeObserver(()=>{mapView();scheduleArrows();}).observe(document.getElementById('map'));
 new ResizeObserver(()=>{
  document.documentElement.style.setProperty('--mobile-nav-height',navShell.offsetHeight+'px');
 }).observe(navShell);
 mobile.addEventListener('change',()=>{
+ if(mobile.matches&&roadbookEl.inert) collapseSidebar(false);
  syncMapGestures();
  if(mobile.matches) revealDate(nav.querySelector('[aria-pressed="true"]'));
  paintMap();

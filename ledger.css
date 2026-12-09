@@ -1,16 +1,10 @@
-.mobile-shortcuts{display:flex;justify-content:flex-end;padding:0 14px;border-bottom:1px solid var(--line)}
-.mobile-shortcuts button{min-height:44px;border:0;background:none;color:var(--green);font-size:.875rem;font-weight:750}
-.mobile-shortcuts #jump-map,.mobile-shortcuts #jump-itinerary{display:none}
-#expense-shortcut{padding:0 12px}
-.travel-ledger{width:min(670px,calc(100% - 32px));max-height:min(820px,calc(100dvh - 32px));padding:0;border:1px solid var(--line);border-radius:19px;color:var(--ink);background:#fff;box-shadow:0 20px 72px #142a2350;overflow:hidden;font-size:1rem}
-.travel-ledger::backdrop{background:#142a2378}
 .travel-ledger [hidden]{display:none!important}
 body:has(.travel-ledger[open]){overflow:hidden}
 .ledger-shell{display:flex;flex-direction:column;max-height:inherit}
 .ledger-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
 .ledger-head h2{font-size:1.32rem}
 .ledger-body{overflow:auto;overscroll-behavior:contain;padding:15px 18px 19px}
-.travel-ledger button{border:1px solid #c9d6ce;background:#fff;border-radius:8px;padding:6px 12px;min-height:44px;line-height:1.3;font-weight:700;font-size:.875rem;color:var(--green)}
+.travel-ledger button{border:var(--rim);box-shadow:var(--light),0 1px 5px #34523518;background:var(--card);border-radius:15px;padding:6px 12px;min-height:44px;line-height:1.3;font-weight:700;font-size:.875rem;color:var(--green)}
 .travel-ledger button:hover{background:var(--sage)}
 .travel-ledger button:disabled{opacity:.55;cursor:default}
 .travel-ledger button.ledger-primary{background:var(--green);color:white;border-color:var(--green)}
@@ -18,7 +12,7 @@ body:has(.travel-ledger[open]){overflow:hidden}
 .ledger-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .ledger-tabs button[aria-pressed=true]{background:var(--sage);border-color:#85a692}
 .ledger-totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.ledger-totals div{padding:10px 12px;background:#edf4ef;border:1px solid #dae6dc;border-radius:9px;min-width:0}
+.ledger-totals div{padding:10px 12px;background:linear-gradient(135deg,#b8d6bf91,#f1f6e58a);box-shadow:var(--light);border:var(--rim);border-radius:16px;min-width:0}
 .ledger-totals span,.ledger-totals strong{display:block}
 .ledger-totals span,.ledger-privacy,.ledger-empty{color:var(--muted)}
 .ledger-totals span,.ledger-privacy,.ledger-empty,.ledger-message{font-size:.875rem}
@@ -28,7 +22,7 @@ body:has(.travel-ledger[open]){overflow:hidden}
 .ledger-field input:focus,.ledger-field select:focus{outline:2px solid #7d9f8b;outline-offset:1px}
 .ledger-date{max-width:300px;margin-bottom:9px}
 .ledger-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.ledger-form{margin-top:12px;border:1px solid #cbdacf;background:#f8faf8;border-radius:9px;padding:12px;display:grid;gap:9px;scroll-margin:8px}
+.ledger-form{margin-top:12px;border:1px solid #cbdacf;background:var(--card);box-shadow:var(--light);border-radius:9px;padding:12px;display:grid;gap:9px;scroll-margin:8px}
 .ledger-form h3,.ledger-trip h3{font-size:1rem}
 .ledger-grid,.ledger-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ledger-message{border-left:3px solid #7d9f8b;padding:7px 8px;background:#edf4ef;margin-bottom:8px;overflow-wrap:anywhere}
@@ -43,23 +37,25 @@ body:has(.travel-ledger[open]){overflow:hidden}
 .ledger-entry strong{font-size:1rem;overflow-wrap:anywhere}
 .ledger-entry .entry-money{text-align:right;font-variant-numeric:tabular-nums;color:var(--green)}
 .ledger-entry small{color:var(--muted);font-size:.8125rem}
-.ledger-entry button{justify-self:end;min-height:40px}
+.ledger-entry button{justify-self:end;min-height:44px}
 .ledger-empty,.ledger-privacy{padding-top:9px}
 .ledger-privacy{border-top:1px solid var(--line);margin-top:14px}
 .ledger-breakdown{font-size:.875rem;color:var(--muted);margin-bottom:9px}
 .ledger-stats{margin:4px 0 12px;font-size:.875rem}
 .ledger-stats div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 6px;padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .ledger-stats dd{font-weight:750;font-variant-numeric:tabular-nums}
-.ledger-trip #ledger-export{width:100%}
+
+.travel-ledger{width:min(640px,calc(100% - 24px));max-height:min(820px,94dvh)}
+.ledger-head{background:linear-gradient(125deg,#e6f2e55e,#ffffff54);padding:14px 18px}
+.ledger-tabs{background:#e1ede04f;box-shadow:inset 0 0 0 1px #ffffff80;border-radius:18px;padding:4px;gap:3px}.ledger-tabs button{border:0;box-shadow:none;background:transparent}
+.ledger-tabs button[aria-pressed=true],.ledger-choice button[aria-pressed=true]{background:var(--active);color:white;box-shadow:var(--light)}
+.ledger-choice{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}.ledger-choice>span{width:100%;font-weight:650;font-size:13px}
+.ledger-choice button{font-size:12px;padding:5px 10px}
+.ledger-stats div{position:relative;padding:5px 3px 7px}.stat-bar{position:absolute;bottom:1px;left:0;height:3px;background:#83a99195;border-radius:4px}
+.backup-actions{display:flex;flex-wrap:wrap;gap:5px}
+.ledger-form button[data-armed=true]{background:#904d3f;color:white}
 @media(max-width:840px),(max-width:1000px) and (pointer:coarse){
- .mobile-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .mobile-shortcuts #jump-map,.mobile-shortcuts #jump-itinerary{display:block}
- .mobile-shortcuts button:nth-child(2){position:relative}
- .mobile-shortcuts button:nth-child(2)::after{content:"";position:absolute;right:0;top:13px;bottom:13px;border-right:1px solid var(--line)}
- .travel-ledger{width:100%;max-width:none;max-height:94dvh;margin:auto 0 0;border-radius:17px 17px 0 0}
- .ledger-head{padding:9px 14px}
- .ledger-body{padding:12px 14px max(16px,env(safe-area-inset-bottom))}
+ .travel-ledger{width:100%;max-width:none;margin:auto 0 0;border-radius:26px 26px 0 0}
+ .ledger-body{padding:12px 14px max(16px,env(safe-area-inset-bottom))}.ledger-form summary{min-height:44px}
 }
-@media(max-width:350px){
- .ledger-stat-grid{grid-template-columns:1fr}
-}
+@media(max-width:350px){.ledger-stat-grid{grid-template-columns:1fr}}
