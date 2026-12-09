@@ -108,8 +108,41 @@
     });
   }
 
+  const seedKey = 'qinggan-roadbook-seeded-hotels-v1';
+  const confirmedHotelSeed = [
+    {id:'seed-hotel-2027-02-04', created:1765100001000, day:'2027-02-04', category:'住宿', kind:'expense', cents:27808, note:'天水麦积桔子水晶酒店'},
+    {id:'seed-hotel-2027-02-05', created:1765100002000, day:'2027-02-05', category:'住宿', kind:'expense', cents:31300, note:'西宁城东希尔顿花园酒店'},
+    {id:'seed-hotel-2027-02-06', created:1765100003000, day:'2027-02-06', category:'住宿', kind:'expense', cents:29665, note:'全季富氧酒店（德令哈巴音河畔店）'},
+    {id:'seed-hotel-2027-02-07', created:1765100004000, day:'2027-02-07', category:'住宿', kind:'expense', cents:22342, note:'全季酒店（大柴旦翡翠步行街店）'},
+    {id:'seed-hotel-2027-02-08', created:1765100005000, day:'2027-02-08', category:'住宿', kind:'expense', cents:106729, note:'全季酒店（敦煌夜市富森时代广场店）（3 晚）'},
+    {id:'seed-hotel-2027-02-11', created:1765100006000, day:'2027-02-11', category:'住宿', kind:'expense', cents:33472, note:'全季酒店（张掖西站区政府店）'},
+    {id:'seed-hotel-2027-02-12', created:1765100007000, day:'2027-02-12', category:'住宿', kind:'expense', cents:38983, note:'全季酒店（西安大唐不夜城翠华路店）'}
+  ];
+
+  async function seedConfirmedHotelsIfEmpty(current) {
+    let seeded = false;
+    try { seeded = localStorage.getItem(seedKey) === '1'; } catch {}
+    if (seeded) return current;
+    if (current.length) {
+      try { localStorage.setItem(seedKey, '1'); } catch {}
+      return current;
+    }
+    const db = await openDatabase();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction('expenses', 'readwrite');
+      const store = tx.objectStore('expenses');
+      for (const item of confirmedHotelSeed) store.put(item);
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error);
+    });
+    try { localStorage.setItem(seedKey, '1'); } catch {}
+    return transact('readonly', store => store.getAll());
+  }
+
   async function refresh() {
-    entries = (await transact('readonly', store => store.getAll())).sort((a,b) => b.created - a.created);
+    let all = await transact('readonly', store => store.getAll());
+    all = await seedConfirmedHotelsIfEmpty(all);
+    entries = all.sort((a,b) => b.created - a.created);
     render();
   }
 
