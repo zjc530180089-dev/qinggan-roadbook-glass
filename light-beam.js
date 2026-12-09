@@ -182,7 +182,7 @@ function initializeGlassSurfaces(mobile) {
     const images = new Map();
     // A percentage feImage viewport can resolve to zero in a CSS backdrop.
     // Each capsule needs its own concrete border-box dimensions, including
-    // when the legend opens or an immersive route title changes its width.
+    // when the beam drawer opens or an immersive route title changes width.
     const sizes = new ResizeObserver(entries => {
       for (const entry of entries) {
         const element = entry.target;
@@ -194,7 +194,7 @@ function initializeGlassSurfaces(mobile) {
         element.classList.add('lens-ready');
       }
     });
-    for (const element of document.querySelectorAll('.map-top,.map-legend,#immersive-pill,.leaflet-control-zoom')) {
+    for (const element of document.querySelectorAll('.map-top,#immersive-pill,.leaflet-control-zoom')) {
       const filter = element.matches('.map-top') ? template : template.cloneNode(true);
       if (filter !== template) {
         filter.id = template.id + '-' + (element.id || 'zoom');

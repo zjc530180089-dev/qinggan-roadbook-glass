@@ -108,7 +108,7 @@
     });
   }
 
-  const seedKey = 'qinggan-roadbook-seeded-hotels-v1';
+  const seedKey = 'qinggan-roadbook-seeded-hotels-v2';
   const confirmedHotelSeed = [
     {id:'seed-hotel-2027-02-04', created:1765100001000, day:'2027-02-04', category:'住宿', kind:'expense', cents:27808, note:'天水麦积桔子水晶酒店'},
     {id:'seed-hotel-2027-02-05', created:1765100002000, day:'2027-02-05', category:'住宿', kind:'expense', cents:31300, note:'西宁城东希尔顿花园酒店'},
@@ -123,7 +123,8 @@
     let seeded = false;
     try { seeded = localStorage.getItem(seedKey) === '1'; } catch {}
     if (seeded) return current;
-    if (current.some(item => item.category === '住宿')) {
+    const hasLodging = current.some(item => item.category === '住宿');
+    if (hasLodging) {
       try { localStorage.setItem(seedKey, '1'); } catch {}
       return current;
     }
@@ -131,7 +132,16 @@
     await new Promise((resolve, reject) => {
       const tx = db.transaction('expenses', 'readwrite');
       const store = tx.objectStore('expenses');
-      for (const item of confirmedHotelSeed) store.put(item);
+      // Recheck inside the write transaction in case another tab added lodging.
+      const request = store.getAll();
+      request.onsuccess = () => {
+        const latest = request.result;
+        if (latest.some(item => item.category === '住宿')) return;
+        for (const item of latest) {
+          if (item.day === '2027-02-08' && item.category === '餐饮' && item.cents === 8850) store.delete(item.id);
+        }
+        for (const item of confirmedHotelSeed) store.put(item);
+      };
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error);
     });

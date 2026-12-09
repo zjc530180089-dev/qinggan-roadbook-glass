@@ -710,17 +710,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
   <div class="book-scroll" id="book-scroll">
    <section class="content" id="day-content" aria-label="当天交通、住宿与景区安排"></section>
-   <footer class="book-foot">
-    <details>
-     <summary>行程说明</summary>
-     <p>彩色线路按 OpenStreetMap 路网推算，灰色虚线表示只有站点顺序的路段。司机实际走法和里程以出发时的导航为准。</p>
-     <p>参考车程为纯驾驶时间。长距离高速在限速允许且路况顺畅时按 120 km/h 估算，进出城和景区道路按路网参考用时。途中休息、用餐和拥堵需要另留时间。</p>
-     <p>手机在系统浏览器里点「打开高德 App」，会带入本段起终点和途经点。景区主要使用游客中心、停车场或景区入口，标注「参考」的市区点可在高德里改成实际地址。</p>
-     <p>逐日的日落与天黑时间按所标地点、北京时间计算，以民用暮光结束作为天黑参考。山区地形和天气会影响沿途亮度。<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" target="_blank" rel="noopener">日落计算</a> · <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener">暮光定义</a></p>
-    </details>
-    <p><a href="https://www.hko.gov.hk/sc/gts/time/conversion.htm" target="_blank" rel="noopener">2027 年公历农历对照</a></p>
-    <p>景区照片附作者和许可，拍摄季节可能不同。其余景区附照片出处。</p>
-   </footer>
   </div>
  </aside>
  <section class="map-pane" id="map-pane" aria-label="可缩放的自驾路线地图">
@@ -737,22 +726,28 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <option value="satellite">卫星图</option>
    </select>
    <button type="button" id="theme-toggle" data-pref="auto" title="随系统时间自动切换日间/暮光夜航（18:30–06:30），点击可手动切换">◐ 自动</button>
-   <label class="beam-control" for="beam-slider" title="拖动调节顶光强度"><span class="beam-label">顶光</span><input type="range" id="beam-slider" min="0" max="100" step="1" value="65" aria-label="顶光强度"><span class="beam-value" id="beam-value">65%</span></label>
+   <button type="button" id="beam-drawer-toggle" aria-expanded="false" aria-controls="beam-control">顶光 ▾</button>
+   <label class="beam-control" id="beam-control" for="beam-slider" title="拖动调节顶光强度"><span class="beam-label">顶光</span><input type="range" id="beam-slider" min="0" max="100" step="1" value="65" aria-label="顶光强度"><span class="beam-value" id="beam-value">65%</span></label>
    <div class="map-version-row"><button type="button" id="map-versions" aria-haspopup="dialog" aria-controls="version-dialog">版本日志</button></div>
   </div>
-  <div class="map-legend liquid-surface" id="map-legend" aria-label="地图图例">
-   <div class="out"><i></i>去程 D1–2</div>
-   <div class="loop"><i></i>青甘段 D3–9 上午</div>
-   <div class="back"><i></i>返程 D9–10</div>
-   <div id="legend-stay"><i class="stay-dot"></i>住宿地</div>
-   <div>始 起点 · 终 终点</div>
-   <div id="legend-service" hidden>服1、服2 服务区顺序</div>
-   <div><span class="direction" aria-hidden="true">➤</span>行驶方向</div>
-   <div><i class="skip-dot"></i>可选停留／路过</div>
-   <div><i class="dash"></i>路段示意</div>
-  </div>
+  <button type="button" id="celestial-pixel" class="celestial-pixel" aria-label="切换日间与暮光夜航" title="点击切换日航 / 夜航">
+   <svg class="pixel-sun" shape-rendering="crispEdges" viewBox="0 0 16 16" aria-hidden="true">
+    <g class="sun-rays-a" fill="#FFA62B"><path d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3z"/></g>
+    <g class="sun-rays-b" fill="#FFD24C"><path d="M2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2z"/></g>
+    <path fill="#FFA62B" d="M6 3h4v1h2v2h1v4h-1v2h-2v1H6v-1H4v-2H3V6h1V4h2z"/>
+    <path fill="#FFD24C" d="M6 4h4v1h1v1h1v4h-1v1H5v-1H4V6h1V5h1z"/>
+    <path fill="#FFF3B0" d="M6 5h3v1H7v1H6v2H5V6h1z"/>
+   </svg>
+   <svg class="pixel-moon" shape-rendering="crispEdges" viewBox="0 0 16 16" aria-hidden="true">
+    <path fill="#C6E4FF" d="M5 1h4v1H7v2H6v4h1v2h2v1h3v-1h1v2h-1v2h-2v1H5v-1H3v-1H2v-2H1V6h1V4h1V3h2z"/>
+    <path fill="#FFE082" d="M5 2h2v1H6v2H5v4h1v2h2v1h4v1h-2v1H5v-1H3v-2H2V6h1V4h2z"/>
+    <path fill="#FFF6CC" d="M5 3h1v2H5v4h1v2h2v1h2v1H5v-1H4v-1H3V6h1V4h1z"/>
+    <path class="star-1" fill="#FFF6CC" d="M12 2h1v1h1v1h-1v1h-1V4h-1V3h1z"/>
+    <path class="star-2" fill="#C6E4FF" d="M9 6h1v1H9z"/>
+    <path class="star-3" fill="#FFF6CC" d="M14 7h1v2h-1z"/>
+   </svg>
+  </button>
   <div class="map-tools" role="group" aria-label="地图显示选项">
-   <button type="button" id="map-legend-toggle" aria-expanded="false" aria-controls="map-legend">地图图例</button>
    <details class="map-credits"><summary aria-label="地图来源与版权">© OpenStreetMap</summary><div id="mobile-attribution"></div></details>
    <button type="button" id="map-expand" aria-expanded="false" aria-controls="map-stage">展开地图</button>
   </div>
@@ -1250,8 +1245,8 @@ let sceneOpener=null;
 const bookScroll=document.getElementById('book-scroll');
 const mapPane=document.getElementById('map-pane');
 const mapExpand=document.getElementById('map-expand');
-const legendButton=document.getElementById('map-legend-toggle');
-const legend=document.getElementById('map-legend');
+const mapTop=mapPane.querySelector('.map-top');
+const beamDrawerToggle=document.getElementById('beam-drawer-toggle');
 const fullButton=document.getElementById('map-all');
 const loopButton=document.getElementById('map-loop');
 const basemapSelect=document.getElementById('map-basemap');
@@ -1323,6 +1318,7 @@ beamSlider.addEventListener('input',()=>{
  try{localStorage.setItem(beamPreference,beamSlider.value);}catch{}
 });
 const themeButton=document.getElementById('theme-toggle');
+const celestialPixel=document.getElementById('celestial-pixel');
 const themePreference='qinggan-roadbook-theme';
 let themePref='auto';
 try{
@@ -1353,12 +1349,16 @@ function applyTheme(){
  beam.setTheme(resolved);
  amapBasemap?.setTheme?.(resolved);
 }
-themeButton.addEventListener('click',()=>{
- const order=['auto','night','day'];
- themePref=order[(order.indexOf(themePref)+1)%order.length];
+function setThemePreference(preference){
+ themePref=preference;
  try{localStorage.setItem(themePreference,themePref);}catch{}
  applyTheme();
+}
+themeButton.addEventListener('click',()=>{
+ const order=['auto','night','day'];
+ setThemePreference(order[(order.indexOf(themePref)+1)%order.length]);
 });
+celestialPixel.addEventListener('click',()=>setThemePreference(activeTheme==='night'?'day':'night'));
 setInterval(()=>{if(themePref==='auto') applyTheme();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&themePref==='auto') applyTheme();});
 const amapBasemapConfig={"key":"019da6d31583c69cc46d822099d681b6","serviceHost":"https://qinggan-amap-proxy.zjc530180089.workers.dev/_AMapService"};
@@ -1482,13 +1482,7 @@ function placeAttribution(){
 }
 placeAttribution();
 mobile.addEventListener('change',placeAttribution);
-creditPanel.addEventListener('toggle',()=>{
- if(creditPanel.open){
-  legend.classList.remove('is-visible');
-  legendButton.setAttribute('aria-expanded','false');
- }
- scheduleArrows();
-});
+creditPanel.addEventListener('toggle',scheduleArrows);
 L.control.scale({position:'bottomleft',imperial:false,maxWidth:105}).addTo(map);
 for(const [name,z] of [['routeCasing',410],['routeLine',420],['roadHighlight',425],['routeArrows',430],['roadLabels',440]]){
  map.createPane(name);
@@ -1591,7 +1585,7 @@ function leftInset(){
 }
 function overlap(a,b,gap=3){return a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;}
 function mapObstacles(){
- return [...mapPane.querySelectorAll('.map-top,.map-status,.map-legend,.map-tools button,.map-credits,.map-caption,.leaflet-control-zoom')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
+ return [...mapPane.querySelectorAll('.map-top,.map-status,.celestial-pixel,.map-tools button,.map-credits,.map-caption,.leaflet-control-zoom')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
 }
 function positionPoiLabels(){
  const frame=map.getContainer().getBoundingClientRect();
@@ -1667,7 +1661,7 @@ function mapView(){
  const ids=state.scope==='loop'?nearbyPins:mainPins;
  const paths=dayView?(state.leg===null?day.legs.flatMap((_,i)=>legPath(day,i)):legPath(day,state.leg)):ids.map(coord);
  const bounds=L.latLngBounds(amapState==='ready'?paths.map(amapBasemap.projectPoint):paths);
- map.fitBounds(bounds,{paddingTopLeft:mobile.matches?[32,54]:[leftPad,74],paddingBottomRight:mobile.matches?[36,56]:[188,72],maxZoom:dayView?(day.local?12:10):8,animate:false});
+ map.fitBounds(bounds,{paddingTopLeft:mobile.matches?[32,54]:[leftPad,74],paddingBottomRight:mobile.matches?[36,56]:[68,72],maxZoom:dayView?(day.local?12:10):8,animate:false});
 }
 function syncMapGestures(){
  const canPan=!mobile.matches||mapPane.classList.contains('map-expanded');
@@ -1852,10 +1846,7 @@ function paintMap(){
  routeLayer.clearLayers(); markerLayer.clearLayers(); roadLabelLayer.clearLayers();
  directionPaths=[];
  roadLabels.clear();
- const detailOnMap=state.scope==='day';
- document.getElementById('legend-stay').hidden=detailOnMap;
  const day=days[state.day-1];
- document.getElementById('legend-service').hidden=!(detailOnMap&&day&&driveInfo.stops[day.id]);
  if(state.scope==='day'&&day){
   day.legs.forEach((_,i)=>drawLeg(day,i,state.leg!==null&&i!==state.leg));
   const focusedLeg=mobile.matches&&state.leg!==null;
@@ -2001,11 +1992,20 @@ function renderServices(day){
 }
 function dayHTML(day){
  const [where,sunset,dusk]=day.daylight;
+ const sunsetPct=parseFirstClock(sunset)/1440*100;
+ const duskPct=parseFirstClock(dusk)/1440*100;
  const [nightKind,nightLegs,nightNote]=day.night;
  return `<div class="${day.phase}">
   <p class="date-line"><strong>D${day.id} · <time datetime="${day.date}">${day.short}</time> ${day.weekday} · ${day.lunar}</strong><span class="day-distance">${amount(day.km)} km<span>${dayDriveTime(day)}</span></span></p>
   <h2 class="day-title"><i class="swatch" aria-hidden="true"></i>${escapeHTML(day.title)}</h2>
-  <div class="evening-note"><p>☀ ${escapeHTML(where)}日落 <strong>${sunset}</strong> · ☾ 约 <strong>${dusk}</strong> 天黑</p><div class="daylight-track" aria-hidden="true"><i></i></div><p>${escapeHTML(nightNote)}</p></div>
+  <div class="evening-note" style="--sunset-pct:${sunsetPct.toFixed(2)}%;--dusk-pct:${duskPct.toFixed(2)}%">
+   <div class="evening-head"><p>☀ ${escapeHTML(where)}日落 <strong>${sunset}</strong> · ☾ 约 <strong>${dusk}</strong> 天黑</p><span class="evening-now" data-sunset="${sunset}" data-dusk="${dusk}"></span></div>
+   <div class="daylight-track" aria-hidden="true">
+    <b class="sunset-tick" style="left:${sunsetPct.toFixed(2)}%" title="日落 ${sunset}"></b><i class="now-orb"></i>
+   </div>
+   <div class="daylight-scale" aria-hidden="true"><span>00:00</span><span>12:00</span><span>日落 ${sunset}</span><span>24:00</span></div>
+   <p>${escapeHTML(nightNote)}</p>
+  </div>
   <ul class="leg-list">${day.legs.map(([a,b,k,mode,minutes],i)=>{
    const [m,...detail]=mode.split(' · ');
    const info=detail.join(' · ');
@@ -2021,6 +2021,25 @@ function dayHTML(day){
   <div class="steps"><button type="button" data-day="${day.id-1}" ${day.id===1?'disabled':''}>← 上一天</button><button type="button" data-day="${day.id+1}" ${day.id===10?'disabled':''}>下一天 →</button></div>
  </div>`;
 }
+function updateDaylightClock(){
+ const readout=content.querySelector('.evening-now');
+ if(!readout) return;
+ const now=new Date();
+ const hour=now.getHours(), minute=now.getMinutes();
+ const nowMinutes=hour*60+minute;
+ const sunset=parseFirstClock(readout.dataset.sunset);
+ const dusk=parseFirstClock(readout.dataset.dusk);
+ const countdown=sunset-nowMinutes;
+ const twoDigits=value=>String(value).padStart(2,'0');
+ let status='已入夜';
+ if(nowMinutes>=6*60+30&&nowMinutes<dusk){
+  status=nowMinutes<sunset?`距日落 ${Math.floor(countdown/60)}h ${twoDigits(countdown%60)}m`:'暮光过渡';
+ }
+ readout.textContent=`现在 ${twoDigits(hour)}:${twoDigits(minute)} · ${status}`;
+ content.querySelector('.now-orb').style.left=`${nowMinutes/1440*100}%`;
+}
+setInterval(updateDaylightClock,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) updateDaylightClock();});
 function repaintBook(){
  for(const button of nav.querySelectorAll('button')){
   const selected=+button.dataset.day===state.day;
@@ -2035,6 +2054,7 @@ function repaintBook(){
  document.getElementById('pill-prev').disabled=state.day<=1;
  document.getElementById('pill-next').disabled=state.day>=days.length;
  content.innerHTML=state.day?dayHTML(days[state.day-1]):overview();
+ updateDaylightClock();
 }
 function setDay(id,leg=null,{keepHash=false}={}){
  selectedRoad=null;
@@ -2143,11 +2163,19 @@ mapExpand.addEventListener('click',()=>{
  mapView();
  jumpTo(mapPane);
 });
-legendButton.addEventListener('click',()=>{
- creditPanel.open=false;
- const visible=legend.classList.toggle('is-visible');
- legendButton.setAttribute('aria-expanded',String(visible));
+function setBeamDrawer(open){
+ mapTop.classList.toggle('beam-open',open);
+ beamDrawerToggle.setAttribute('aria-expanded',String(open));
  scheduleArrows();
+}
+beamDrawerToggle.addEventListener('click',()=>setBeamDrawer(!mapTop.classList.contains('beam-open')));
+document.addEventListener('click',event=>{
+ if(mapTop.classList.contains('beam-open')&&!mapTop.contains(event.target)) setBeamDrawer(false);
+},true);
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||!mapTop.classList.contains('beam-open')) return;
+ if(mapTop.contains(document.activeElement)) beamDrawerToggle.focus();
+ setBeamDrawer(false);
 });
 function readHash(){
  const match=location.hash.match(/^#day-(10|[1-9])$/);
@@ -2160,6 +2188,7 @@ new ResizeObserver(()=>{
  document.documentElement.style.setProperty('--mobile-nav-height',navShell.offsetHeight+'px');
 }).observe(navShell);
 mobile.addEventListener('change',()=>{
+ if(!mobile.matches&&mapTop.classList.contains('beam-open')) setBeamDrawer(false);
  if(mobile.matches&&roadbookEl.inert) collapseSidebar(false);
  syncMapGestures();
  if(mobile.matches) revealDate(nav.querySelector('[aria-pressed="true"]'));
