@@ -269,7 +269,7 @@ body:has(dialog[open]){overflow:hidden}
 :root[data-theme="night"] .roadbook{
  background:linear-gradient(150deg,rgba(16,28,36,.74),rgba(10,19,26,.60) 55%,rgba(16,30,39,.68))
 }
-:root[data-theme="night"] .map-pane,:root[data-theme="night"] #map{background:#0b161e}
+:root[data-theme="night"] .map-pane,:root[data-theme="night"] #map:not(.has-amap){background:#0b161e}
 :root[data-theme="night"] .map-stage:has(#map.has-amap) #amap-basemap{filter:invert(.91) hue-rotate(190deg) brightness(.78) contrast(1.08) saturate(.76)}
 :root[data-theme="night"] .map-stage:not(:has(#map.has-amap)) .leaflet-baseTerrain-pane,
 :root[data-theme="night"] .map-stage:not(:has(#map.has-amap)) .leaflet-baseFallback-pane{
