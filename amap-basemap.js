@@ -60,12 +60,11 @@ function createAmapBasemap(leafletMap, element, config, onState) {
   let theme = 'day';
 
   function amapStyle() {
-    return theme === 'night' ? 'amap://styles/darkblue' : 'amap://styles/fresh';
+    return 'amap://styles/fresh';
   }
 
   function setTheme(next) {
     theme = next === 'night' ? 'night' : 'day';
-    sdkMap?.setMapStyle?.(amapStyle());
   }
 
   function loadSDK() {
