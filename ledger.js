@@ -123,7 +123,7 @@
     let seeded = false;
     try { seeded = localStorage.getItem(seedKey) === '1'; } catch {}
     if (seeded) return current;
-    if (current.length) {
+    if (current.some(item => item.category === '住宿')) {
       try { localStorage.setItem(seedKey, '1'); } catch {}
       return current;
     }
