@@ -194,7 +194,7 @@ function initializeGlassSurfaces(mobile) {
         element.classList.add('lens-ready');
       }
     });
-    for (const element of document.querySelectorAll('.map-top,#immersive-pill,.leaflet-control-zoom')) {
+    for (const element of document.querySelectorAll('.map-top,#immersive-pill,.leaflet-control-zoom,#locate-toggle')) {
       const filter = element.matches('.map-top') ? template : template.cloneNode(true);
       if (filter !== template) {
         filter.id = template.id + '-' + (element.id || 'zoom');

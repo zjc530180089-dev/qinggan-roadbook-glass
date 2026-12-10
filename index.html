@@ -747,6 +747,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <path class="star-3" fill="#FFF6CC" d="M14 7h1v2h-1z"/>
    </svg>
   </button>
+  <button type="button" id="locate-toggle" class="locate-toggle liquid-surface" aria-pressed="false" title="开启或关闭本地实时定位（每 30 秒更新）">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m16.8 3.2-5 13.6-2.4-6.2-6.2-2.4z"/></svg>
+   <span>定位</span>
+  </button>
   <div class="map-tools" role="group" aria-label="地图显示选项">
    <details class="map-credits"><summary aria-label="地图来源与版权">© OpenStreetMap</summary><div id="mobile-attribution"></div></details>
    <button type="button" id="map-expand" aria-expanded="false" aria-controls="map-stage">展开地图</button>
@@ -764,6 +768,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
  </header>
  <div class="scene-body">
   <ol class="version-list">
+   <li>
+    <h3><time datetime="2026-12-10">2026/12/10</time></h3>
+    <ul class="version-entries">
+     <li><h4>实时定位与像素风沃尔沃 V60</h4><p>新增非常驻本地定位开关，开启后每 30 秒刷新一次位置（与时间进度条同步），支持高德坐标自动对齐，并以白色像素风沃尔沃 V60 旅行车图标显示在地图上。</p></li>
+    </ul>
+   </li>
    <li>
     <h3><time datetime="2026-12-09">2026/12/09</time></h3>
     <ul class="version-entries">
@@ -1304,6 +1314,19 @@ function amapRoute(day,index){
 
 const map=L.map('map',{zoomControl:false,zoomAnimation:false,preferCanvas:false,minZoom:3,maxZoom:16,zoomSnap:.25,scrollWheelZoom:true}).setView([35.8,106.2],5);
 L.control.zoom({position:'bottomright',zoomInTitle:'放大地图',zoomOutTitle:'缩小地图'}).addTo(map);
+map.createPane('liveLocation').style.zIndex='650';
+const locationLayer=L.layerGroup().addTo(map);
+const locateToggle=document.getElementById('locate-toggle');
+const locateLabel=locateToggle.querySelector('span');
+const refreshInterval=30000;
+const locationMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let locateActive=false;
+let locateTimer=0;
+let pendingLocation=null;
+let lastGeoFix=null;
+let locationNotice='';
+let locationMarker=null;
+let accuracyHalo=null;
 initializeGlassSurfaces(mobile);
 const beam=createLightBeamOverlay(map,document.getElementById('map-stage'));
 const beamSlider=document.getElementById('beam-slider');
@@ -1409,7 +1432,10 @@ function onAmapState(next){
  const wasShowing=amapState==='ready';
  amapState=next;
  map.getContainer().classList.toggle('has-amap',showing);
- if(showing!==wasShowing) paintMap();
+ if(showing!==wasShowing){
+  paintMap();
+  renderLiveLocation();
+ }
  syncBasemap();
 }
 
@@ -1419,11 +1445,11 @@ function syncBasemap(){
  if(showLabels) terrainLabels.addTo(map);
  else terrainLabels.remove();
  const fallbackNotice=pending && !tileTimeout;
- live.hidden=!(fallbackNotice || amapState==='failed' || (terrainFailed && !tilesVisible && amapState!=='ready'));
+ live.hidden=!(locationNotice || fallbackNotice || amapState==='failed' || (terrainFailed && !tilesVisible && amapState!=='ready'));
  const baseName=basemapSelect.selectedOptions[0].textContent;
- live.textContent=terrainFailed
+ live.textContent=locationNotice || (terrainFailed
   ? '底图暂未加载，路线和路书仍可查看。'
-  : `${baseName}暂未加载，已显示地形图。`;
+  : `${baseName}暂未加载，已显示地形图。`);
 }
 
 function waitForTiles(){
@@ -1594,7 +1620,7 @@ function leftInset(){
 }
 function overlap(a,b,gap=3){return a.left<b.right+gap&&a.right>b.left-gap&&a.top<b.bottom+gap&&a.bottom>b.top-gap;}
 function mapObstacles(){
- return [...mapPane.querySelectorAll('.map-top,.map-status,.celestial-pixel,.map-tools button,.map-credits,.map-caption,.leaflet-control-zoom')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
+ return [...mapPane.querySelectorAll('.map-top,.map-status,.celestial-pixel,#locate-toggle,.map-tools button,.map-credits,.map-caption,.leaflet-control-zoom,.v60-marker')].filter(el=>el.offsetWidth).map(el=>el.getBoundingClientRect());
 }
 function positionPoiLabels(){
  const frame=map.getContainer().getBoundingClientRect();
@@ -1662,6 +1688,161 @@ const labelDir={tianshui:'bottom',xian:'right',xining:'top',taer:'bottom',erl:'b
 function legPath(day,index){
  return roads[day.id]?.[index]||[coord(day.stops[index]),coord(day.stops[index+1])];
 }
+
+const v60Icon=L.divIcon({
+ className:'v60-marker',
+ iconSize:[48,28],
+ iconAnchor:[24,18],
+ html:`<span class="v60-art"><svg viewBox="0 0 28 16" shape-rendering="crispEdges" aria-hidden="true">
+  <ellipse class="v60-shadow" cx="15.5" cy="11.5" rx="10.5" ry="1"/>
+  <g class="v60-body">
+   <g class="v60-headlight-beam" fill="#FFE4A3">
+    <path opacity=".38" d="M3 6h3v2H3v1H0V7h3z"/>
+    <path opacity=".8" d="M2 7h4v1H2z"/>
+   </g>
+   <path class="v60-outline" d="M11 1h12v1h2v1h1v2h1v4h-1v1h-3v1h-3v-1H11v1H8v-1H5V9H4V7h1V6h3V5h1V4h1V2h1z"/>
+   <path fill="#F1F5F8" d="M12 2h11v1h2v2h1v4h-3V8h-3v1h-9V8H8v1H5V7h4V6h1V5h1V3h1z"/>
+   <path fill="#FFFFFF" d="M12 2h11v1H12zM9 6h16v1H9zM5 7h3v1H5z"/>
+   <path fill="#8EA1B0" d="M13 1h3v1h-3zM19 1h4v1h-4zM5 9h3v1H5zM11 9h9v1h-9zM23 9h3v1h-3z"/>
+   <path fill="#2D4552" d="M12 3h4v3h-5V5h1zM17 3h4v3h-4zM22 3h2v1h1v2h-3z"/>
+   <path fill="#86B8D0" d="M12 3h2v1h-1v1h-1zM18 3h2v1h-1v1h-1zM23 3h1v1h-1z"/>
+   <path fill="#CBE7F5" d="M12 3h1v1h-1zM18 3h1v1h-1z"/>
+   <path fill="#D3DDE6" d="M11 8h9v1h-9zM23 8h3v1h-3zM15 7h1v1h-1zM20 7h1v1h-1z"/>
+   <path fill="#FFF9D6" d="M5 7h3v1H5z"/>
+   <path fill="#D6F3FF" d="M6 7h1v2H6z"/>
+   <path fill="#E84D42" d="M25 4h1v4h-2V7h1z"/>
+   <path fill="#FF8378" d="M25 4h1v2h-1z"/>
+  </g>
+  <path class="v60-outline" d="M8 8h3v3H8zM20 8h3v3h-3z"/>
+  <path class="v60-hub-a" fill="#C2D4E0" d="M9 9h1v1H9zM21 9h1v1h-1z"/>
+  <path class="v60-hub-b" fill="#668191" d="M9 9h1v1H9zM21 9h1v1h-1z"/>
+ </svg></span>`
+});
+const locationTitle='沃尔沃 V60 · 实时位置';
+const locationTime=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+
+function locationPopup(){
+ const {lat,lng,accuracy,timestamp}=lastGeoFix;
+ const routeDays=state.scope==='day'?[days[state.day-1]]:days.filter(day=>!day.local);
+ let distance=Infinity;
+ for(const day of routeDays){
+  day.legs.forEach((_,index)=>{
+   for(const point of legPath(day,index)) distance=Math.min(distance,map.distance([lat,lng],point));
+  });
+ }
+ const routeDistance=distance<=350?'已在当前路线上':`距当前路线约 ${amount(distance/1000)} km`;
+ return `<strong>${locationTitle}</strong><br>更新时间 ${locationTime.format(timestamp)}（每 30 秒自动刷新）<br>定位精度约 ±${Math.round(accuracy)} m · ${routeDistance}`;
+}
+
+function renderLiveLocation({animate=false}={}){
+ if(!lastGeoFix) return;
+ const {lat,lng,accuracy,facingEast}=lastGeoFix;
+ const pos=amapState==='ready'?amapBasemap.projectPoint([lat,lng]):[lat,lng];
+ if(accuracy>0&&accuracy<=3000){
+  if(accuracyHalo) accuracyHalo.setLatLng(pos).setRadius(accuracy);
+  else accuracyHalo=L.circle(pos,{radius:accuracy,pane:'liveLocation',className:'live-location-accuracy',color:'#46a885',weight:1,opacity:.45,fillColor:'#6bd1ab',fillOpacity:.14,interactive:false}).addTo(locationLayer);
+ }else if(accuracyHalo){
+  locationLayer.removeLayer(accuracyHalo);
+  accuracyHalo=null;
+ }
+ if(locationMarker){
+  const previous=locationMarker.getLatLng();
+  const art=locationMarker.getElement().querySelector('.v60-art');
+  art.getAnimations().forEach(animation=>animation.cancel());
+  locationMarker.setLatLng(pos);
+  if(animate&&!locationMotion.matches&&map.getBounds().contains(previous)&&map.getBounds().contains(pos)){
+   const delta=map.latLngToLayerPoint(previous).subtract(map.latLngToLayerPoint(pos));
+   if(delta.x||delta.y) art.animate([{transform:`translate(${delta.x}px,${delta.y}px)`},{transform:'none'}],{duration:300,easing:'ease-out'});
+  }
+  locationMarker.setPopupContent(locationPopup());
+ }else{
+  locationMarker=L.marker(pos,{icon:v60Icon,pane:'liveLocation',autoPanOnFocus:false})
+   .bindTooltip(locationTitle,{direction:'top',offset:[0,-18],className:'live-location-tooltip'})
+   .bindPopup(locationPopup(),{className:'live-location-popup',offset:[0,-17],autoPan:false})
+   .addTo(locationLayer);
+  locationMarker.getElement().setAttribute('aria-label',locationTitle);
+ }
+ locationMarker.getElement().classList.toggle('facing-east',facingEast);
+ scheduleArrows();
+ return pos;
+}
+
+function updateLocateToggle(){
+ locateToggle.setAttribute('aria-pressed',String(locateActive));
+ locateLabel.textContent=locateActive?'定位中':'定位';
+ scheduleArrows();
+}
+
+function stopLiveLocation(notice=''){
+ clearInterval(locateTimer);
+ locateTimer=0;
+ locateActive=false;
+ pendingLocation=null;
+ lastGeoFix=null;
+ locationLayer.clearLayers();
+ locationMarker=null;
+ accuracyHalo=null;
+ locationNotice=notice;
+ updateLocateToggle();
+ syncBasemap();
+}
+
+function requestLocationFix({pan}){
+ if(!locateActive||pendingLocation) return;
+ // getCurrentPosition is not cancellable. Ignore callbacks from a previous toggle.
+ const request=Symbol();
+ pendingLocation=request;
+ navigator.geolocation.getCurrentPosition(({coords,timestamp})=>{
+  if(pendingLocation!==request) return;
+  pendingLocation=null;
+  const {latitude:lat,longitude:lng,accuracy,heading}=coords;
+  const previous=lastGeoFix;
+  const facingEast=Number.isFinite(heading)?heading>=0&&heading<180:
+   Boolean(previous&&Math.abs(lng-previous.lng)>.0002&&lng>previous.lng);
+  lastGeoFix={lat,lng,accuracy,heading,timestamp,facingEast};
+  locationNotice='';
+  const firstFix=pan||!previous;
+  const pos=renderLiveLocation({animate:!firstFix});
+  syncBasemap();
+  if(firstFix){
+   const options={animate:!locationMotion.matches};
+   if(!map.getBounds().contains(pos)) map.setView(pos,Math.max(map.getZoom(),9),options);
+   else map.panTo(pos,options);
+  }
+ },error=>{
+  if(pendingLocation!==request) return;
+  pendingLocation=null;
+  if(error.code===1){
+   stopLiveLocation('未获得定位权限，请在浏览器设置中允许定位。');
+   return;
+  }
+  locationNotice='暂未获取到定位信号，将在 30 秒后重试。';
+  syncBasemap();
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:15000});
+}
+
+locateToggle.addEventListener('click',()=>{
+ if(locateActive){
+  stopLiveLocation();
+  return;
+ }
+ if(!('geolocation' in navigator)){
+  stopLiveLocation('当前浏览器不支持本地定位。');
+  return;
+ }
+ locateActive=true;
+ locationNotice='正在获取本地定位…';
+ updateLocateToggle();
+ syncBasemap();
+ locateTimer=setInterval(()=>{
+  if(!document.hidden) requestLocationFix({pan:false});
+ },refreshInterval);
+ requestLocationFix({pan:true});
+});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden) requestLocationFix({pan:false});
+});
+
 function mapView(){
  map.invalidateSize({pan:false});
  const day=days[state.day-1];
@@ -1874,6 +2055,7 @@ function paintMap(){
  }
  fullButton.setAttribute('aria-pressed',String(state.scope==='all'));
  loopButton.setAttribute('aria-pressed',String(state.scope==='loop'));
+ if(locationMarker) locationMarker.setPopupContent(locationPopup());
  drawRoadHighlight();
  updateBeam();
  scheduleArrows();
@@ -2047,7 +2229,7 @@ function updateDaylightClock(){
  readout.textContent=`现在 ${twoDigits(hour)}:${twoDigits(minute)} · ${status}`;
  content.querySelector('.now-orb').style.left=`${nowMinutes/1440*100}%`;
 }
-setInterval(updateDaylightClock,30000);
+setInterval(updateDaylightClock,refreshInterval);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) updateDaylightClock();});
 function repaintBook(){
  for(const button of nav.querySelectorAll('button')){
