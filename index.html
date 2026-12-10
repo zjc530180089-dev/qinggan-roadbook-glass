@@ -1691,31 +1691,36 @@ function legPath(day,index){
 
 const v60Icon=L.divIcon({
  className:'v60-marker',
- iconSize:[48,28],
- iconAnchor:[24,18],
- html:`<span class="v60-art"><svg viewBox="0 0 28 16" shape-rendering="crispEdges" aria-hidden="true">
-  <ellipse class="v60-shadow" cx="15.5" cy="11.5" rx="10.5" ry="1"/>
+ iconSize:[54,38],
+ iconAnchor:[27,24],
+ html:`<span class="v60-art"><svg viewBox="0 0 34 24" shape-rendering="crispEdges" aria-hidden="true">
+  <polygon class="v60-shadow" points="5,16 13,21 31,12 23,7"/>
   <g class="v60-body">
    <g class="v60-headlight-beam" fill="#FFE4A3">
-    <path opacity=".38" d="M3 6h3v2H3v1H0V7h3z"/>
-    <path opacity=".8" d="M2 7h4v1H2z"/>
+    <path opacity=".36" d="M0 17h2v1H0zM0 18h3v1H0zM2 16h2v1H2zM3 17h2v1H3zM2 21h2v1H2zM3 20h3v1H3zM5 19h3v1H5zM4 21h3v1H4z"/>
+    <path opacity=".82" d="M3 16h2v1H3zM2 17h2v1H2zM7 19h2v1H7zM6 20h2v1H6z"/>
    </g>
-   <path class="v60-outline" d="M11 1h12v1h2v1h1v2h1v4h-1v1h-3v1h-3v-1H11v1H8v-1H5V9H4V7h1V6h3V5h1V4h1V2h1z"/>
-   <path fill="#F1F5F8" d="M12 2h11v1h2v2h1v4h-3V8h-3v1h-9V8H8v1H5V7h4V6h1V5h1V3h1z"/>
-   <path fill="#FFFFFF" d="M12 2h11v1H12zM9 6h16v1H9zM5 7h3v1H5z"/>
-   <path fill="#8EA1B0" d="M13 1h3v1h-3zM19 1h4v1h-4zM5 9h3v1H5zM11 9h9v1h-9zM23 9h3v1h-3z"/>
-   <path fill="#2D4552" d="M12 3h4v3h-5V5h1zM17 3h4v3h-4zM22 3h2v1h1v2h-3z"/>
-   <path fill="#86B8D0" d="M12 3h2v1h-1v1h-1zM18 3h2v1h-1v1h-1zM23 3h1v1h-1z"/>
-   <path fill="#CBE7F5" d="M12 3h1v1h-1zM18 3h1v1h-1z"/>
-   <path fill="#D3DDE6" d="M11 8h9v1h-9zM23 8h3v1h-3zM15 7h1v1h-1zM20 7h1v1h-1z"/>
-   <path fill="#FFF9D6" d="M5 7h3v1H5z"/>
-   <path fill="#D6F3FF" d="M6 7h1v2H6z"/>
-   <path fill="#E84D42" d="M25 4h1v4h-2V7h1z"/>
-   <path fill="#FF8378" d="M25 4h1v2h-1z"/>
+   <path class="v60-outline" d="M21 1h3v1h-3zM19 2h2v1h-2zM24 2h2v1h-2zM17 3h2v1h-2zM26 3h2v1h-2zM15 4h2v1h-2zM28 4h2v1h-2zM13 5h2v1h-2zM30 5h1v1h-1zM12 6h1v1h-1zM30 6h1v1h-1zM11 7h1v1h-1zM26 7h1v1h-1zM31 7h1v1h-1zM10 8h1v1h-1zM26 8h1v1h-1zM31 8h1v1h-1zM8 9h2v1h-2zM22 9h1v1h-1zM31 9h1v1h-1zM7 10h1v1h-1zM23 10h1v1h-1zM31 10h1v1h-1zM5 11h2v1h-2zM30 11h1v1h-1zM4 12h1v1h-1zM29 12h1v1h-1zM4 13h1v1h-1zM28 13h1v1h-1zM4 14h1v1h-1zM24 14h4v1h-4zM4 15h1v1h-1zM22 15h2v1h-2zM5 16h2v1h-2zM20 16h2v1h-2zM7 17h2v1h-2zM19 17h1v1h-1zM9 18h2v1h-2zM18 18h1v1h-1zM11 19h2v1h-2zM14 19h4v1h-4zM13 20h1v1h-1z"/>
+   <path fill="#FFFFFF" d="M21 2h3v1h-3zM19 3h1v1h-1zM21 3h5v1h-5zM17 4h1v1h-1zM19 4h9v1h-9zM15 5h1v1h-1zM17 5h9v1h-9zM28 5h1v1h-1zM14 6h10v1h-10zM26 6h2v1h-2zM16 7h6v1h-6zM24 7h2v1h-2zM18 8h2v1h-2zM21 8h3v1h-3zM20 9h2v1h-2zM9 11h4v1h-4zM8 12h7v1h-7zM10 13h6v1h-6zM12 14h2v1h-2z"/>
+   <path fill="#F1F6FA" d="M13 6h1v1h-1zM12 7h1v1h-1zM11 8h1v1h-1zM28 8h2v1h-2zM10 9h1v1h-1zM19 9h1v1h-1zM26 9h3v1h-3zM8 10h3v1h-3zM19 10h1v1h-1zM24 10h3v1h-3zM7 11h2v1h-2zM18 11h2v1h-2zM22 11h3v1h-3zM5 12h3v1h-3zM17 12h2v1h-2zM20 12h3v1h-3zM5 13h5v1h-5zM16 13h5v1h-5zM6 14h6v1h-6zM14 14h5v1h-5zM8 15h9v1h-9zM10 16h5v1h-5zM12 17h2v1h-2z"/>
+   <path fill="#E2EBF2" d="M6 15h1v1h-1zM12 18h2v1h-2z"/>
+   <path fill="#CBD7E3" d="M29 6h1v1h-1zM29 9h1v1h-1zM25 11h1v1h-1zM19 12h1v1h-1zM23 12h2v1h-2zM21 13h2v1h-2zM19 14h2v1h-2zM15 16h1v1h-1zM14 17h1v1h-1z"/>
+   <path fill="#AEBFD0" d="M29 10h2v1h-2zM23 13h2v1h-2zM21 14h2v1h-2zM19 15h2v1h-2zM15 17h1v1h-1zM14 18h1v1h-1z"/>
+   <path fill="#8D9FAF" d="M20 3h1v1h-1zM18 4h1v1h-1zM16 5h1v1h-1zM26 5h2v1h-2zM24 6h2v1h-2zM22 7h2v1h-2zM20 8h1v1h-1zM29 11h1v1h-1zM23 14h1v1h-1zM5 15h1v1h-1zM21 15h1v1h-1zM7 16h1v1h-1zM19 16h1v1h-1zM9 17h1v1h-1zM11 18h1v1h-1zM15 18h1v1h-1zM13 19h1v1h-1z"/>
+   <path fill="#2E4A5A" d="M13 7h3v1h-3zM12 8h4v1h-4zM11 9h2v1h-2zM17 10h2v1h-2zM14 11h4v1h-4zM15 12h2v1h-2z"/>
+   <path fill="#233A48" d="M29 5h1v1h-1zM28 6h1v1h-1zM28 7h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM23 9h3v1h-3zM20 10h1v1h-1zM22 10h1v1h-1zM20 11h2v1h-2z"/>
+   <path fill="#CBEAF9" d="M16 8h2v1h-2zM13 9h4v1h-4zM11 10h3v1h-3z"/>
+   <path fill="#7CB2CD" d="M27 7h1v1h-1zM24 8h1v1h-1zM17 9h2v1h-2zM14 10h3v1h-3zM21 10h1v1h-1zM13 11h1v1h-1z"/>
+   <path fill="#22333E" d="M7 15h1v1h-1zM10 17h1v1h-1z"/>
+   <path fill="#EDF4FA" d="M8 16h2v1h-2z"/>
+   <path fill="#FFF7C4" d="M5 14h1v1h-1zM11 17h1v1h-1z"/>
+   <path fill="#BEEFFF" d="M6 14h1v1h-1zM12 17h1v1h-1z"/>
+   <path fill="#E84D42" d="M30 7h1v1h-1zM30 8h1v1h-1zM30 9h1v1h-1z"/>
+   <path fill="#FF867A" d="M29 7h1v1h-1z"/>
   </g>
-  <path class="v60-outline" d="M8 8h3v3H8zM20 8h3v3h-3z"/>
-  <path class="v60-hub-a" fill="#C2D4E0" d="M9 9h1v1H9zM21 9h1v1h-1z"/>
-  <path class="v60-hub-b" fill="#668191" d="M9 9h1v1H9zM21 9h1v1h-1z"/>
+  <path fill="#18242C" d="M27 10h2v1h-2zM26 11h3v1h-3zM25 12h2v1h-2zM28 12h1v1h-1zM25 13h3v1h-3zM17 15h2v1h-2zM16 16h3v1h-3zM16 17h1v1h-1zM18 17h1v1h-1zM16 18h2v1h-2z"/>
+  <path class="v60-hub-a" fill="#CDDCE8" d="M27 12h1v1h-1zM17 17h1v1h-1z"/>
+  <path class="v60-hub-b" fill="#7892A4" d="M27 12h1v1h-1zM17 17h1v1h-1z"/>
  </svg></span>`
 });
 const locationTitle='沃尔沃 V60 · 实时位置';
