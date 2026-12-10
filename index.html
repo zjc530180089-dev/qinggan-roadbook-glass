@@ -1727,7 +1727,7 @@ const locationTitle='沃尔沃 V60 · 实时位置';
 const locationTime=new Intl.DateTimeFormat('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 
 function locationPopup(){
- const {lat,lng,accuracy,timestamp}=lastGeoFix;
+ const {lat,lng,accuracy,timestamp,source}=lastGeoFix;
  const routeDays=state.scope==='day'?[days[state.day-1]]:days.filter(day=>!day.local);
  let distance=Infinity;
  for(const day of routeDays){
@@ -1736,13 +1736,15 @@ function locationPopup(){
   });
  }
  const routeDistance=distance<=350?'已在当前路线上':`距当前路线约 ${amount(distance/1000)} km`;
- return `<strong>${locationTitle}</strong><br>更新时间 ${locationTime.format(timestamp)}（每 30 秒自动刷新）<br>定位精度约 ±${Math.round(accuracy)} m · ${routeDistance}`;
+ const accText=accuracy?`定位精度约 ±${Math.round(accuracy)} m · `:'';
+ const srcText=source==='amap'?'高德网络定位 · ':'';
+ return `<strong>${locationTitle}</strong><br>更新时间 ${locationTime.format(timestamp)}（每 30 秒自动刷新）<br>${srcText}${accText}${routeDistance}`;
 }
 
 function renderLiveLocation({animate=false}={}){
  if(!lastGeoFix) return;
- const {lat,lng,accuracy,facingEast}=lastGeoFix;
- const pos=amapState==='ready'?amapBasemap.projectPoint([lat,lng]):[lat,lng];
+ const {lat,lng,accuracy,facingEast,coordSystem}=lastGeoFix;
+ const pos=(amapState==='ready'&&coordSystem!=='gcj02')?amapBasemap.projectPoint([lat,lng]):[lat,lng];
  if(accuracy>0&&accuracy<=3000){
   if(accuracyHalo) accuracyHalo.setLatLng(pos).setRadius(accuracy);
   else accuracyHalo=L.circle(pos,{radius:accuracy,pane:'liveLocation',className:'live-location-accuracy',color:'#46a885',weight:1,opacity:.45,fillColor:'#6bd1ab',fillOpacity:.14,interactive:false}).addTo(locationLayer);
@@ -1792,38 +1794,94 @@ function stopLiveLocation(notice=''){
  syncBasemap();
 }
 
+function applyLocationFix({lat,lng,accuracy,heading,timestamp,coordSystem='wgs84',source='gps',pan=false}){
+ const previous=lastGeoFix;
+ const facingEast=Number.isFinite(heading)?heading>=0&&heading<180:
+  Boolean(previous&&Math.abs(lng-previous.lng)>.0002&&lng>previous.lng);
+ lastGeoFix={lat,lng,accuracy,heading,timestamp:timestamp||Date.now(),facingEast,coordSystem,source};
+ locationNotice=source==='amap'?'浏览器定位暂不可用，已切换高德网络定位（手机上路会自动使用高精度 GPS）。':'';
+ const firstFix=pan||!previous;
+ const pos=renderLiveLocation({animate:!firstFix});
+ syncBasemap();
+ if(firstFix){
+  const options={animate:!locationMotion.matches};
+  if(!map.getBounds().contains(pos)) map.setView(pos,Math.max(map.getZoom(),9),options);
+  else map.panTo(pos,options);
+ }
+}
+
+function requestAmapFallback(request,{pan}){
+ if(!window.AMap?.plugin){
+  pendingLocation=null;
+  locationNotice='暂未获取到定位信号（桌面端 Chrome 在国内易超时，建议用手机 Safari 打开或允许定位权限）。';
+  syncBasemap();
+  return;
+ }
+ window.AMap.plugin(['AMap.Geolocation','AMap.CitySearch'],()=>{
+  if(pendingLocation!==request) return;
+  const finishCity=()=>{
+   if(!window.AMap?.CitySearch){
+    pendingLocation=null;
+    locationNotice='暂未获取到定位信号，将在 30 秒后重试。';
+    syncBasemap();
+    return;
+   }
+   new window.AMap.CitySearch().getLocalCity((status,res)=>{
+    if(pendingLocation!==request) return;
+    pendingLocation=null;
+    const center=res?.bounds?.getCenter?.();
+    if(status==='complete'&&center){
+     applyLocationFix({lat:center.lat,lng:center.lng,accuracy:0,heading:NaN,timestamp:Date.now(),coordSystem:'gcj02',source:'amap',pan});
+     return;
+    }
+    locationNotice='暂未获取到定位信号，将在 30 秒后重试。';
+    syncBasemap();
+   });
+  };
+  if(!window.AMap?.Geolocation){finishCity();return;}
+  const geo=new window.AMap.Geolocation({enableHighAccuracy:false,timeout:6000,getCityWhenFail:true,convert:true});
+  geo.getCurrentPosition((status,res)=>{
+   if(pendingLocation!==request) return;
+   if(status==='complete'&&res?.position){
+    pendingLocation=null;
+    applyLocationFix({lat:res.position.lat,lng:res.position.lng,accuracy:res.accuracy||0,heading:NaN,timestamp:Date.now(),coordSystem:'gcj02',source:'amap',pan});
+    return;
+   }
+   finishCity();
+  });
+ });
+}
+
 function requestLocationFix({pan}){
  if(!locateActive||pendingLocation) return;
  // getCurrentPosition is not cancellable. Ignore callbacks from a previous toggle.
  const request=Symbol();
  pendingLocation=request;
- navigator.geolocation.getCurrentPosition(({coords,timestamp})=>{
+ const handlePosition=({coords,timestamp})=>{
   if(pendingLocation!==request) return;
   pendingLocation=null;
-  const {latitude:lat,longitude:lng,accuracy,heading}=coords;
-  const previous=lastGeoFix;
-  const facingEast=Number.isFinite(heading)?heading>=0&&heading<180:
-   Boolean(previous&&Math.abs(lng-previous.lng)>.0002&&lng>previous.lng);
-  lastGeoFix={lat,lng,accuracy,heading,timestamp,facingEast};
-  locationNotice='';
-  const firstFix=pan||!previous;
-  const pos=renderLiveLocation({animate:!firstFix});
-  syncBasemap();
-  if(firstFix){
-   const options={animate:!locationMotion.matches};
-   if(!map.getBounds().contains(pos)) map.setView(pos,Math.max(map.getZoom(),9),options);
-   else map.panTo(pos,options);
-  }
- },error=>{
+  applyLocationFix({lat:coords.latitude,lng:coords.longitude,accuracy:coords.accuracy,heading:coords.heading,timestamp,coordSystem:'wgs84',source:'gps',pan});
+ };
+ if(!('geolocation' in navigator)){
+  requestAmapFallback(request,{pan});
+  return;
+ }
+ navigator.geolocation.getCurrentPosition(handlePosition,error=>{
   if(pendingLocation!==request) return;
-  pendingLocation=null;
   if(error.code===1){
-   stopLiveLocation('未获得定位权限，请在浏览器设置中允许定位。');
+   stopLiveLocation('未获得定位权限，请在浏览器或系统设置中允许定位。');
    return;
   }
-  locationNotice='暂未获取到定位信号，将在 30 秒后重试。';
-  syncBasemap();
- },{enableHighAccuracy:true,timeout:12000,maximumAge:15000});
+  // Retry once with coarse Wi-Fi/system location before falling back to AMap network lookup.
+  navigator.geolocation.getCurrentPosition(handlePosition,err2=>{
+   if(pendingLocation!==request) return;
+   if(err2.code===1){
+    stopLiveLocation('未获得定位权限，请在浏览器或系统设置中允许定位。');
+    return;
+   }
+   requestAmapFallback(request,{pan});
+  },{enableHighAccuracy:false,timeout:6000,maximumAge:60000});
+ },{enableHighAccuracy:true,timeout:7000,maximumAge:15000});
 }
 
 locateToggle.addEventListener('click',()=>{
