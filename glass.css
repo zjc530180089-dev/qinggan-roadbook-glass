@@ -550,21 +550,25 @@ body:has(dialog[open]){overflow:hidden}
  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated
 }
 .pixel-snow-cap{
- --snow-white:#fff;--snow-ice:#9bc4e6;
- position:absolute;z-index:2;inset:0 12px auto;width:calc(100% - 24px);height:8px;
- overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-2px);
+ --snow-white:#fff;--snow-body:#d8ecfa;--snow-ice:#8cb8df;
+ position:absolute;z-index:2;inset:0 12px auto;width:calc(100% - 24px);height:12px;
+ overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-8px);
  transition:opacity 1.2s ease,transform 1.2s ease
 }
 .roadbook>.pixel-snow-cap{inset-inline:16px;width:calc(100% - 32px)}
 .snow-rim-white{fill:var(--snow-white)}
+.snow-rim-body{fill:var(--snow-body)}
 .snow-rim-ice{fill:var(--snow-ice)}
 .snow-rim-thin{display:none}
 :root[data-snow-level="2"] .snow-rim-thin{display:inline}
 :root[data-snow-level="2"] .snow-rim-full{display:none}
 :root:is([data-snow-level="2"],[data-snow-level="3"]) .pixel-snow-cap{
- opacity:1;transform:translateY(0)
+ opacity:1;transform:translateY(-6px)
 }
-:root[data-theme="night"] .pixel-snow-cap{--snow-white:#ebf6ff;--snow-ice:#7aaad4}
+:root[data-snow-level="2"] .pixel-snow-cap{height:6px;transform:translateY(-2px)}
+/* The roadbook clips at its rim. Keep its drift inside the padded header. */
+:root:is([data-snow-level="2"],[data-snow-level="3"]) .roadbook>.pixel-snow-cap{transform:none}
+:root[data-theme="night"] .pixel-snow-cap{--snow-white:#ebf6ff;--snow-body:#c7e0f2;--snow-ice:#7aaad4}
 
 #weather-dialog::backdrop{background:#23352d38;backdrop-filter:blur(1px)}
 .weather-fx-panel{
@@ -590,6 +594,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:840px),(max-width:1000px) and (pointer:coarse){
  .roadbook>.pixel-snow-cap{display:none}
+ :root[data-snow-level="3"] #weather-trigger>.pixel-snow-cap{transform:translateY(-8px)}
 }
 @media(prefers-reduced-motion:reduce){
  .pixel-snow-cap{transition:none}
