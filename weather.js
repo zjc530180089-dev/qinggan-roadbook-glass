@@ -1,4 +1,4 @@
-function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
+function createRouteWeather(places, { onLocationWeatherChange = () => {} } = {}) {
   const cityNames = {
     hangzhou: '杭州', tianshui: '天水', xining: '西宁', delhi: '德令哈',
     da: '大柴旦', dun: '敦煌', zhangye: '张掖', xian: '西安'
@@ -42,6 +42,9 @@ function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
   let pinnedCity;
   let gps;
   let viewRequest = 0;
+  let gpsRequest = 0;
+  let gpsSyncedKey = '';
+  let gpsSyncedAt = 0;
   let selectedHour;
 
   const activeId = () => pinnedCity || autoCity;
@@ -427,7 +430,7 @@ function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
     status.textContent = hasData ? '' : '暂时无法获取天气，请点击「刷新」重试。';
     if (!hasData) {
       inDialog('.weather-meta').hidden = true;
-      onWeatherChange(null);
+      if (city.isGps) onLocationWeatherChange(null);
       return;
     }
 
@@ -435,7 +438,7 @@ function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
     const date = localDate.format();
     const today = weather.days.find(day => day.date === date);
     const olderDate = stale && localDate.format(at) !== date;
-    onWeatherChange({ current: weather.current, today });
+    if (city.isGps) onLocationWeatherChange({ current: weather.current, today });
     renderHero(city, weather.current, today);
     renderPrecip(weather, today);
     renderForecast(weather.days, date, weather.hourlyPrecipUnavailable);
@@ -530,11 +533,38 @@ function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
         ...fix, name: '当前位置', isGps: true,
         key: 'gps:' + fix.lat.toFixed(2) + ',' + fix.lng.toFixed(2)
       };
-      if (pinnedCity === 'gps' && previousKey !== gps?.key) {
-        if (!gps) pinnedCity = undefined;
+      if (!gps) {
+        gpsRequest++;
+        gpsSyncedKey = '';
+        gpsSyncedAt = 0;
+        onLocationWeatherChange(null);
+        if (pinnedCity === 'gps') {
+          pinnedCity = undefined;
+          update({ changed: true });
+        } else {
+          renderCities();
+        }
+        return;
+      }
+      renderCities();
+      if (pinnedCity === 'gps' && previousKey !== gps.key) {
         update({ changed: true });
-      } else {
-        renderCities();
+      }
+      const needsFetch = gps.key !== gpsSyncedKey || Date.now() - gpsSyncedAt >= cacheDuration;
+      if (needsFetch) {
+        const target = gps;
+        const req = ++gpsRequest;
+        readWeather(target, false).then(entry => {
+          if (req !== gpsRequest || !gps || gps.key !== target.key) return;
+          gpsSyncedKey = target.key;
+          gpsSyncedAt = entry?.at || Date.now();
+          if (!entry) {
+            onLocationWeatherChange(null);
+            return;
+          }
+          const today = entry.weather.days.find(day => day.date === localDate.format());
+          onLocationWeatherChange({ current: entry.weather.current, today });
+        });
       }
     }
   };

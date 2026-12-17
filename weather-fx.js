@@ -64,6 +64,7 @@ function createWeatherAtmosphere(map, stageEl, { mobile }) {
   } catch {}
   let preset = '';
   let live = classifyMapWeather();
+  let liveLabel = '';
   let effect = live;
   let night = false;
   let frame = 0;
@@ -333,7 +334,9 @@ function createWeatherAtmosphere(map, stageEl, { mobile }) {
       button.setAttribute('aria-pressed', String(active));
     }
     const activeChip = presets.querySelector('[aria-pressed="true"]');
-    badge.textContent = activeChip ? '试看中：' + activeChip.textContent : '';
+    if (activeChip) badge.textContent = '试看中：' + activeChip.textContent;
+    else if (mode === 'off') badge.textContent = '已关闭';
+    else badge.textContent = liveLabel ? '实时位置：' + liveLabel : '开启定位后随实时位置生效';
   }
 
   panel.addEventListener('click', event => {
@@ -384,6 +387,8 @@ function createWeatherAtmosphere(map, stageEl, { mobile }) {
   return {
     setWeather(payload) {
       live = classifyMapWeather(payload || undefined);
+      liveLabel = payload?.current?.label || '';
+      updateControls();
       if (mode === 'live') syncEffect();
     },
     setTheme(theme) {

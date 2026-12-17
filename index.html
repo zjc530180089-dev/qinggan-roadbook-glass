@@ -795,7 +795,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
    <div class="weather-fx-row">
     <h3 id="weather-fx-label">地图天气特效</h3>
     <div class="weather-fx-modes" role="group" aria-labelledby="weather-fx-label">
-     <button type="button" data-fx-mode="live" aria-pressed="true">跟随实况</button>
+     <button type="button" data-fx-mode="live" aria-pressed="true">跟随定位</button>
      <button type="button" data-fx-mode="off" aria-pressed="false">关闭</button>
      <button type="button" id="weather-fx-preview-toggle" aria-expanded="false" aria-controls="weather-fx-presets">试看 ▾</button>
     </div>
@@ -826,7 +826,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <h3><time datetime="2026-12-17">2026/12/17</time></h3>
     <ul class="version-entries">
      <li><h4>沿线像素天气与 5 日／当日降水预报</h4><p>地图左上角新增与像素日月对称的液态玻璃天气胶囊，自动联动当天行程城市并支持沿线 8 城与实时定位切换；点击可查看未来 5 天温差预报、当日 24 小时降雨／降雪降水柱状图及冬季低温暗冰提醒。</p></li>
-     <li><h4>地图像素天气与玻璃卡片积雪</h4><p>地图随沿线实况呈现分级雨雪、风、云影和雾气，天气特效按轻、中、重三档渲染。中雪和大雪时，地面铺上薄霜，玻璃卡片顶边积起像素雪脊。天气弹窗内可跟随实况、关闭或试看。</p></li>
+     <li><h4>地图像素天气与玻璃卡片积雪</h4><p>地图天气特效与实时定位独立联动，开启定位后按你当前所在地的真实气象呈现轻、中、重三档雨雪、风带、云影与雾气（不与左上角沿线天气查询冲突）；中雪和大雪时地面铺上薄霜、玻璃卡片顶边积起像素雪脊，弹窗内支持跟随定位、关闭或随时试看。</p></li>
     </ul>
    </li>
    <li>
@@ -1387,7 +1387,7 @@ initializeGlassSurfaces(mobile);
 const mapStage=document.getElementById('map-stage');
 const beam=createLightBeamOverlay(map,mapStage);
 const weatherFx=createWeatherAtmosphere(map,mapStage,{mobile});
-const weatherModule=createRouteWeather(places,{onWeatherChange:weatherFx.setWeather});
+const weatherModule=createRouteWeather(places,{onLocationWeatherChange:weatherFx.setWeather});
 const beamSlider=document.getElementById('beam-slider');
 const beamValue=document.getElementById('beam-value');
 const beamPreference='qinggan-roadbook-beam-level';
