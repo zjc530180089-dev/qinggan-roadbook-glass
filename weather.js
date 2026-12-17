@@ -460,7 +460,6 @@ function createRouteWeather(places, { onLocationWeatherChange = () => {} } = {})
       badgeTemp.textContent = '--°';
       report.hidden = true;
       inDialog('.weather-meta').hidden = true;
-      if (changed) onWeatherChange(null);
     }
     status.hidden = !force && Boolean(cached);
     status.textContent = '正在更新天气…';
