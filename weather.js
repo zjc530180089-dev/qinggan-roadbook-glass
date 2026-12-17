@@ -1,4 +1,4 @@
-function createRouteWeather(places) {
+function createRouteWeather(places, { onWeatherChange = () => {} } = {}) {
   const cityNames = {
     hangzhou: '杭州', tianshui: '天水', xining: '西宁', delhi: '德令哈',
     da: '大柴旦', dun: '敦煌', zhangye: '张掖', xian: '西安'
@@ -67,7 +67,7 @@ function createRouteWeather(places) {
   function condition(code, isDay = true) {
     const [type, label] = conditions[code] || ['unknown', '天气待更新'];
     const suffix = type === 'clear' || type === 'partly-cloudy' ? (isDay ? '-day' : '-night') : '';
-    return { icon: type + suffix, label };
+    return { icon: type + suffix, label, code };
   }
 
   function amapCondition(label, isDay) {
@@ -129,7 +129,7 @@ function createRouteWeather(places) {
   async function openMeteo(city) {
     const query = new URLSearchParams({
       latitude: city.lat, longitude: city.lng,
-      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,rain,snowfall,weather_code,wind_speed_10m,is_day',
+      current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,rain,snowfall,weather_code,wind_speed_10m,cloud_cover,is_day',
       hourly: 'temperature_2m,precipitation_probability,precipitation,rain,snowfall',
       daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,precipitation_probability_max',
       timezone: timeZone, forecast_days: 5
@@ -143,12 +143,16 @@ function createRouteWeather(places) {
       if (!finite(current?.temperature_2m) || !(daily?.time?.length >= 5) || !(hourly?.time?.length >= 24)) {
         throw new Error('Incomplete Open-Meteo forecast');
       }
+      // Convert reported interval totals to hourly rates for the map atmosphere.
+      const perHour = 3600 / (current.interval > 0 ? current.interval : 900);
       return {
         source: 'Open-Meteo',
         current: {
           ...condition(current.weather_code, current.is_day !== 0),
           time: current.time, temp: current.temperature_2m, feels: current.apparent_temperature,
-          wind: current.wind_speed_10m, humidity: current.relative_humidity_2m
+          wind: current.wind_speed_10m, humidity: current.relative_humidity_2m,
+          cloud_cover: current.cloud_cover, snow: (current.snowfall ?? 0) * perHour,
+          rain: (current.rain ?? 0) * perHour, precip: (current.precipitation ?? 0) * perHour
         },
         hours: hourly.time.slice(0, 24).map((time, i) => ({
           time, temp: hourly.temperature_2m[i], probability: hourly.precipitation_probability[i],
@@ -421,15 +425,21 @@ function createRouteWeather(places) {
     badgeTemp.textContent = temperature(entry?.weather.current.temp);
     status.hidden = hasData;
     status.textContent = hasData ? '' : '暂时无法获取天气，请点击「刷新」重试。';
-    if (!hasData) return;
+    if (!hasData) {
+      inDialog('.weather-meta').hidden = true;
+      onWeatherChange(null);
+      return;
+    }
 
     const { weather, at, stale } = entry;
     const date = localDate.format();
     const today = weather.days.find(day => day.date === date);
     const olderDate = stale && localDate.format(at) !== date;
+    onWeatherChange({ current: weather.current, today });
     renderHero(city, weather.current, today);
     renderPrecip(weather, today);
     renderForecast(weather.days, date, weather.hourlyPrecipUnavailable);
+    inDialog('.weather-meta').hidden = false;
     inDialog('.weather-meta').textContent =
       `更新于 ${olderDate ? localDate.format(at) + ' ' : ''}${localTime.format(at)} · 数据源：${weather.source}${stale ? ' · 离线缓存' : ''}`;
   }
@@ -446,6 +456,8 @@ function createRouteWeather(places) {
       badgeIcon.innerHTML = icon('unknown');
       badgeTemp.textContent = '--°';
       report.hidden = true;
+      inDialog('.weather-meta').hidden = true;
+      if (changed) onWeatherChange(null);
     }
     status.hidden = !force && Boolean(cached);
     status.textContent = '正在更新天气…';
@@ -457,6 +469,14 @@ function createRouteWeather(places) {
     dialog.removeAttribute('aria-busy');
     refresh.removeAttribute('aria-disabled');
   }
+
+  function refreshVisibleWeather() {
+    if (document.hidden || routeDay === undefined || dialog.hasAttribute('aria-busy')) return;
+    const cached = cache.get(activeCity().key);
+    if (!cached || Date.now() - cached.at >= cacheDuration) update();
+  }
+  setInterval(refreshVisibleWeather, cacheDuration);
+  document.addEventListener('visibilitychange', refreshVisibleWeather);
 
   for (const [id, city] of Object.entries(cities)) {
     const button = document.createElement('button');

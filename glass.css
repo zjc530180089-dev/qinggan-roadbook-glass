@@ -544,3 +544,53 @@ body:has(dialog[open]){overflow:hidden}
  .weather-trigger{transition:none}
  .weather-pixel *{animation:none}
 }
+
+/* Pixel atmosphere shares Leaflet's viewport origin and pane stacking order. */
+.weather-map-canvas{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated
+}
+.pixel-snow-cap{
+ --snow-white:#fff;--snow-ice:#9bc4e6;
+ position:absolute;z-index:2;inset:0 12px auto;width:calc(100% - 24px);height:8px;
+ overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-2px);
+ transition:opacity 1.2s ease,transform 1.2s ease
+}
+.roadbook>.pixel-snow-cap{inset-inline:16px;width:calc(100% - 32px)}
+.snow-rim-white{fill:var(--snow-white)}
+.snow-rim-ice{fill:var(--snow-ice)}
+.snow-rim-thin{display:none}
+:root[data-snow-level="2"] .snow-rim-thin{display:inline}
+:root[data-snow-level="2"] .snow-rim-full{display:none}
+:root:is([data-snow-level="2"],[data-snow-level="3"]) .pixel-snow-cap{
+ opacity:1;transform:translateY(0)
+}
+:root[data-theme="night"] .pixel-snow-cap{--snow-white:#ebf6ff;--snow-ice:#7aaad4}
+
+#weather-dialog::backdrop{background:#23352d38;backdrop-filter:blur(1px)}
+.weather-fx-panel{
+ margin-top:10px;padding:7px;border:var(--rim);border-radius:14px;background:var(--weather-panel)
+}
+.weather-fx-row,.weather-fx-presets,.weather-fx-modes{
+ display:flex;align-items:center;flex-wrap:wrap;gap:4px
+}
+.weather-fx-row{gap:5px 8px}
+.weather-fx-row h3{margin:0;font-size:12px;white-space:nowrap}
+.weather-fx-modes{border:var(--rim);border-radius:12px;padding:2px}
+.weather-fx-panel button{
+ color:var(--ink);border:1px solid transparent;border-radius:9px;background:transparent;
+ padding:2px 6px;min-height:26px;white-space:nowrap;font-size:12px
+}
+.weather-fx-panel button:hover,.weather-fx-panel button[aria-expanded="true"]{background:var(--glass)}
+.weather-fx-panel button[aria-pressed="true"]{background:var(--active);color:#fff}
+.weather-fx-presets{margin-top:7px}
+.weather-fx-presets[hidden],.weather-fx-preview-status:empty{display:none}
+.weather-fx-presets button{border:var(--rim);background:var(--glass)}
+.weather-fx-preview-status{
+ padding:2px 6px;border-radius:8px;background:var(--glass);color:var(--muted);font-size:11px
+}
+@media(max-width:840px),(max-width:1000px) and (pointer:coarse){
+ .roadbook>.pixel-snow-cap{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .pixel-snow-cap{transition:none}
+}
